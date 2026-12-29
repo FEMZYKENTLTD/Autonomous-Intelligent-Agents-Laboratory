@@ -1,10 +1,10 @@
 // Search Lab controller: algorithm runs, traces and the navigating agent.
 
 import {
-  MAPS, DEFAULT_ENDPOINTS, ALGORITHMS, ALGORITHM_TITLES, HEURISTIC_TITLES,
+  MAPS, DEFAULT_ENDPOINTS, ALGORITHMS, ALGORITHM_TITLES, HEURISTIC_TITLES, LocationGraph,
   runSearch, makeHeuristic, defaultHeuristic, DestinationSearchAgent,
 } from "./search.js";
-import { drawGraph, escapeHtml, fmt, renderBars } from "./ui.js";
+import { downloadText, drawGraph, escapeHtml, fmt, renderBars } from "./ui.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -15,6 +15,14 @@ const startSelect = $("start");
 const goalSelect = $("goal");
 
 let navAgent = null;
+let customGraph = null; // imported map, when present
+let customNodeOrder = []; // node order from the imported file
+
+/** The graph currently selected, including an imported map. */
+function graphForCurrent() {
+  if (mapSelect.value === "custom" && customGraph) return customGraph;
+  return MAPS[mapSelect.value]();
+}
 
 function fillSelect(select, values, selected) {
   select.innerHTML = values
@@ -23,7 +31,7 @@ function fillSelect(select, values, selected) {
 }
 
 function setupHeuristics() {
-  const graph = MAPS[mapSelect.value]();
+  const graph = graphForCurrent();
   const goal = goalSelect.value;
   let recommended = "euclidean";
   try {
@@ -37,8 +45,16 @@ function setupHeuristics() {
 
 function setupEndpoints() {
   const key = mapSelect.value;
-  const graph = MAPS[key]();
-  const [start, goal] = DEFAULT_ENDPOINTS[key];
+  const graph = graphForCurrent();
+  let start;
+  let goal;
+  if (key === "custom") {
+    // Use the node order from the imported file, not alphabetical order.
+    const nodes = customNodeOrder.length ? customNodeOrder : graph.nodes;
+    [start, goal] = [nodes[0], nodes[nodes.length - 1]];
+  } else {
+    [start, goal] = DEFAULT_ENDPOINTS[key];
+  }
   fillSelect(startSelect, graph.nodes, start);
   fillSelect(goalSelect, graph.nodes, goal);
   setupHeuristics();
@@ -49,7 +65,7 @@ function currentHeuristicName() {
 }
 
 function runSearchNow() {
-  const graph = MAPS[mapSelect.value]();
+  const graph = graphForCurrent();
   const start = startSelect.value;
   const goal = goalSelect.value;
   const algorithm = algorithmSelect.value;
@@ -103,7 +119,7 @@ function runSearchNow() {
 }
 
 function buildEdgeList() {
-  const graph = MAPS[mapSelect.value]();
+  const graph = graphForCurrent();
   $("edgeList").innerHTML = graph
     .edges()
     .map(
@@ -115,7 +131,7 @@ function buildEdgeList() {
 }
 
 function hiddenBlocks() {
-  const graph = MAPS[mapSelect.value]();
+  const graph = graphForCurrent();
   return [...document.querySelectorAll(".hidden-edge:checked")].map((box) => {
     const [u, v] = graph.edges()[Number(box.dataset.i)];
     return [u, v];
@@ -123,7 +139,7 @@ function hiddenBlocks() {
 }
 
 function buildNavAgent() {
-  const graph = MAPS[mapSelect.value]();
+  const graph = graphForCurrent();
   const algorithm = algorithmSelect.value;
   const heuristic = currentHeuristicName();
   try {
@@ -145,7 +161,7 @@ function buildNavAgent() {
 
 function renderNav() {
   if (!navAgent) return;
-  const graph = MAPS[mapSelect.value]();
+  const graph = graphForCurrent();
   const blocks = hiddenBlocks();
   const last = navAgent.steps[navAgent.steps.length - 1] || null;
   const searches = navAgent.searches
@@ -178,7 +194,7 @@ function renderNav() {
 
 /** Run every algorithm and every usable A* heuristic on the current endpoints. */
 function compareAlgorithms() {
-  const graph = MAPS[mapSelect.value]();
+  const graph = graphForCurrent();
   const start = startSelect.value;
   const goal = goalSelect.value;
   const rows = [];
@@ -229,6 +245,113 @@ function compareAlgorithms() {
 }
 
 $("compareAlgorithms").addEventListener("click", compareAlgorithms);
+
+/** Build and validate a location graph from an imported map JSON object. */
+function graphFromMapData(data) {
+  if (!data || typeof data !== "object") throw new Error("the file must contain a JSON object");
+  const graph = new LocationGraph(data.name ?? "Imported map", Boolean(data.directed), data.units ?? "units");
+  if (!Array.isArray(data.nodes) || data.nodes.length < 2) {
+    throw new Error("nodes must be a list with at least two locations");
+  }
+  for (const node of data.nodes) {
+    if (!node || typeof node.name !== "string" || !Number.isFinite(node.x) || !Number.isFinite(node.y)) {
+      throw new Error("each node needs a name and numeric x and y coordinates");
+    }
+    graph.addNode(node.name, node.x, node.y);
+  }
+  if (!Array.isArray(data.edges) || data.edges.length === 0) {
+    throw new Error("edges must be a non-empty list of [from, to, cost] triples");
+  }
+  for (const edge of data.edges) {
+    if (!Array.isArray(edge) || edge.length < 2) throw new Error("each edge must be [from, to, cost]");
+    graph.addEdge(edge[0], edge[1], edge.length > 2 ? Number(edge[2]) : null);
+  }
+  return graph;
+}
+
+const EXAMPLE_MAP = {
+  name: "Example delivery map",
+  directed: false,
+  units: "km",
+  nodes: [
+    { name: "Depot", x: 0, y: 0 },
+    { name: "Shop", x: 2, y: 1 },
+    { name: "Office", x: 4, y: 0 },
+    { name: "Warehouse", x: 3, y: 3 },
+    { name: "Clinic", x: 1, y: 3 },
+  ],
+  edges: [
+    ["Depot", "Shop", 2.5],
+    ["Shop", "Office", 2],
+    ["Depot", "Clinic", 3],
+    ["Clinic", "Warehouse", 2],
+    ["Warehouse", "Office", 1.5],
+    ["Shop", "Warehouse", 2.8],
+  ],
+};
+
+function ensureCustomOption() {
+  if (!mapSelect.querySelector('option[value="custom"]')) {
+    mapSelect.insertAdjacentHTML("beforeend", '<option value="custom">Imported map</option>');
+  }
+}
+
+$("mapFile").addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    customGraph = graphFromMapData(data);
+    customNodeOrder = data.nodes.map((node) => node.name);
+    ensureCustomOption();
+    mapSelect.value = "custom";
+    navAgent = null;
+    setupEndpoints();
+    buildEdgeList();
+    runSearchNow();
+    $("mapNote").textContent = `Imported map: ${customGraph.name} (${customGraph.size} locations).`;
+  } catch (error) {
+    $("mapNote").textContent = `Could not import the map: ${error.message}`;
+  }
+});
+
+$("exampleMap").addEventListener("click", () =>
+  downloadText("example-map.json", JSON.stringify(EXAMPLE_MAP, null, 2), "application/json")
+);
+
+$("clearMap").addEventListener("click", () => {
+  customGraph = null;
+  customNodeOrder = [];
+  mapSelect.querySelector('option[value="custom"]')?.remove();
+  mapSelect.value = "romania";
+  navAgent = null;
+  setupEndpoints();
+  buildEdgeList();
+  runSearchNow();
+  $("mapNote").textContent = "No map imported; using the map selected below.";
+  $("mapFile").value = "";
+});
+
+/** Apply a real-world example setup and run the search. */
+function applySearchExample({ map, algorithm, heuristic, compare = false }) {
+  mapSelect.value = map;
+  algorithmSelect.value = algorithm;
+  setupEndpoints();
+  if (heuristic) heuristicSelect.value = heuristic;
+  buildEdgeList();
+  runSearchNow();
+  if (compare) compareAlgorithms();
+}
+
+$("exRomania").addEventListener("click", () =>
+  applySearchExample({ map: "romania", algorithm: "astar", heuristic: "textbook" })
+);
+$("exCampus").addEventListener("click", () =>
+  applySearchExample({ map: "campus", algorithm: "ucs", compare: true })
+);
+$("exTeaching").addEventListener("click", () =>
+  applySearchExample({ map: "teaching", algorithm: "bfs" })
+);
 
 mapSelect.addEventListener("change", () => {
   setupEndpoints();

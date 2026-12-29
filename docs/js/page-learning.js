@@ -6,7 +6,7 @@ import {
   LocalFeatureEncoder, REWARD_MODEL, VACUUM_ACTIONS, TRAINING_CONFIG,
   evaluate, trainExactPolicy, trainLocalPolicy,
 } from "./qlearning.js";
-import { escapeHtml, fmt, makeAgent, renderVacuumGrid } from "./ui.js";
+import { escapeHtml, fmt, makeAgent, renderVacuumGrid, validateNumbers } from "./ui.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -74,6 +74,11 @@ function clearCanvas(canvas) {
 }
 
 function trainNow() {
+  if (!validateNumbers()) {
+    $("trainNote").textContent =
+      "Please correct the highlighted inputs: each number must be within the range described in its help text.";
+    return;
+  }
   const exact = $("representation").value === "exact";
   const config = trainingConfig();
   trainingScenario = exact ? preset($("building").value) : null;
@@ -323,6 +328,18 @@ function runLearnedPolicy() {
   $("testFinish").innerHTML = `<span class="badge info">${escapeHtml(sim.finishReason)}</span>`;
   $("testNote").textContent = `Tested on ${scenario.name} with the ${policy.representation} policy.`;
 }
+
+/** Apply a real-world example setup and start training. */
+function applyExample({ representation, building, episodes }) {
+  $("representation").value = representation;
+  toggleRepresentation();
+  if (building) $("building").value = building;
+  if (episodes !== undefined) $("episodes").value = episodes;
+  trainNow();
+}
+
+$("exTransfer").addEventListener("click", () => applyExample({ representation: "local", episodes: 500 }));
+$("exExact").addEventListener("click", () => applyExample({ representation: "exact", building: "studio", episodes: 500 }));
 
 $("representation").addEventListener("change", toggleRepresentation);
 $("train").addEventListener("click", trainNow);

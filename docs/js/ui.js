@@ -290,3 +290,88 @@ export function renderBeliefGrid(container, scenario, model, position = null) {
     }
   }
 }
+
+// ---------------------------------------------------------------------------
+// Input help text and validation (shared by every page)
+// ---------------------------------------------------------------------------
+
+/** What each input is for. Applied automatically on every page that imports this module. */
+export const HELP_TEXT = {
+  scenario: "Building to clean or compare: a preset floor plan or a reproducible random building.",
+  rows: "Number of rows in the random building grid (2 to 8). More rows means a larger building.",
+  cols: "Number of columns in the random building grid (2 to 8). More columns means a larger building.",
+  seed: "Random seed. The same seed always generates the same building, dirt and training runs.",
+  sensor: "What the agent can sense: the current room only, neighbouring rooms as well, or the whole building.",
+  agent: "Agent architecture that chooses the actions.",
+  weights: "Utility profile: how strongly the utility-based agent values cleaning versus saving energy.",
+  battery: "Optional energy limit. Leave blank for unlimited energy; the run ends when the battery is exhausted.",
+  spawnRate: "Chance per step that new dirt appears in a random room. 0 means dirt never re-appears.",
+  maxSteps: "Maximum number of actions allowed before a run or training episode stops.",
+  showBelief: "Compare the ground truth with the map the agent has built from its own percepts.",
+  map: "Location graph to search: Romania roads, a university campus or a small teaching graph.",
+  algorithm: "Search algorithm used to find the route.",
+  heuristic: "A* heuristic estimating the remaining distance. Admissible heuristics keep A* optimal while expanding fewer nodes.",
+  start: "Starting location of the route.",
+  goal: "Destination location of the route.",
+  representation: "State representation: exact layout for one building, or local features that transfer to new buildings.",
+  building: "Building used for exact-layout training. Exact states support at most 12 reachable rooms.",
+  episodes: "Number of training episodes. Each episode is one cleaning attempt with random exploration.",
+  dirtProbability: "Probability that a room starts dirty in each training episode (0.1 to 1).",
+  evaluateEvery: "Run held-out evaluation every N episodes. 0 evaluates only before and after training.",
+  testScenario: "Building on which to test the learned policy.",
+  agentChecks: "Choose which agent architectures to include in the comparison.",
+  exportLog: "Download the current run as JSON, including every percept, decision and metric.",
+  exportCsv: "Download the comparison table as CSV for a spreadsheet.",
+  compareAlgorithms: "Run every algorithm and every usable A* heuristic on the current endpoints.",
+  evalUnseen: "Test the greedy local policy on eight random buildings never used in training.",
+  train: "Train a Q-table using the settings above.",
+  runCompare: "Run all selected agents on the same building and compare them.",
+  runSearch: "Compute the route and the full step-by-step search trace.",
+  run: "Run the simulation until it finishes or reaches the step limit.",
+  step: "Advance the simulation by exactly one action.",
+  reset: "Start over with the current settings.",
+  buildNav: "Create the navigating agent using the current map, endpoints and hidden connections.",
+  navStep: "Let the navigating agent sense and act once.",
+  navRun: "Let the navigating agent continue until it arrives or finds no route.",
+};
+
+/** Attach the help text and a tooltip to every known input on the current page. */
+export function applyHelpText() {
+  for (const [id, help] of Object.entries(HELP_TEXT)) {
+    const el = document.getElementById(id);
+    if (!el || el.dataset.helpApplied) continue;
+    el.dataset.helpApplied = "1";
+    el.title = help;
+    // Buttons and checkboxes get a tooltip only, so the control rows stay tidy.
+    if (el.tagName === "BUTTON" || el.type === "checkbox") continue;
+    const p = document.createElement("p");
+    p.className = "help";
+    p.textContent = help;
+    el.insertAdjacentElement("afterend", p);
+  }
+}
+
+/**
+ * Check every visible numeric input against its min and max attributes.
+ * Returns false and marks invalid fields when something is out of range.
+ */
+export function validateNumbers() {
+  let valid = true;
+  for (const input of document.querySelectorAll("input[type=number]")) {
+    if (input.closest("[hidden]")) continue;
+    const raw = input.value.trim();
+    if (raw === "") {
+      input.classList.remove("invalid");
+      continue; // optional blank, for example an unlimited battery
+    }
+    const value = Number(raw);
+    const min = input.min !== "" ? Number(input.min) : -Infinity;
+    const max = input.max !== "" ? Number(input.max) : Infinity;
+    const ok = Number.isFinite(value) && value >= min && value <= max;
+    input.classList.toggle("invalid", !ok);
+    if (!ok) valid = false;
+  }
+  return valid;
+}
+
+applyHelpText();

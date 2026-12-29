@@ -3,7 +3,7 @@
 import { VacuumScenario, preset, randomScenario } from "./core.js";
 import { VacuumSimulation } from "./vacuum.js";
 import { trainExactPolicy, trainLocalPolicy, TRAINING_CONFIG } from "./qlearning.js";
-import { AGENT_KINDS, downloadText, escapeHtml, fmt, makeAgent, renderBars } from "./ui.js";
+import { AGENT_KINDS, downloadText, escapeHtml, fmt, makeAgent, renderBars, validateNumbers } from "./ui.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -67,6 +67,11 @@ function quickPolicy(scenario) {
 }
 
 function runComparison() {
+  if (!validateNumbers()) {
+    $("compareResult").innerHTML =
+      '<p><span class="badge warn">Check the inputs</span> Each number must be within the range described in its help text.</p>';
+    return;
+  }
   const kinds = selectedKinds();
   if (!kinds.length) {
     $("compareResult").innerHTML = '<p><span class="badge warn">Nothing selected</span> Tick at least one agent.</p>';
@@ -167,6 +172,21 @@ $("exportCsv").addEventListener("click", () => {
   downloadText("aial-agent-comparison.csv", [header, ...lines].join("\n"), "text/csv");
 });
 $("scenario").addEventListener("change", randomFieldsVisible);
+
+/** Apply a real-world example setup and start the comparison. */
+function applyExample({ scenario, sensor, battery }) {
+  if (scenario) {
+    $("scenario").value = scenario;
+    randomFieldsVisible();
+  }
+  if (sensor) $("sensor").value = sensor;
+  if (battery !== undefined) $("battery").value = battery;
+  for (const box of document.querySelectorAll(".agent-check")) box.checked = true;
+  runComparison();
+}
+
+$("exApartment").addEventListener("click", () => applyExample({ scenario: "apartment", sensor: "adjacent", battery: "" }));
+$("exBattery").addEventListener("click", () => applyExample({ scenario: "office", sensor: "local", battery: 80 }));
 
 fillAgentChecks();
 randomFieldsVisible();

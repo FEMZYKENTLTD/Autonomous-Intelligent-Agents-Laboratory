@@ -51,6 +51,34 @@
   </section>
 
   <section class="card">
+    <h2>Real-world examples</h2>
+    <p class="small">One-click setups for typical situations. They only change the settings below; press Run afterwards.</p>
+    <div class="controls">
+      <button id="exOffice" class="secondary">Office cleaning with a battery limit</button>
+      <button id="exDirt" class="secondary">Apartment with re-appearing dirt</button>
+      <button id="exRandomLearn" class="secondary">Random building with a learning agent</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Use your own floor plan</h2>
+    <p class="small">
+      Import a building as JSON to model a real floor plan instead of a preset. The file describes the
+      grid size, the start room, obstacles, carpets, walls and initial dirt. Coordinates are
+      [row, column] pairs starting at [0, 0], and dirt is a map of "row,column" to dirt level.
+    </p>
+    <div class="controls">
+      <div class="field">
+        <label for="floorPlanFile">Floor plan JSON file</label>
+        <input type="file" id="floorPlanFile" accept=".json,application/json">
+      </div>
+      <button id="exampleFloorPlan" class="secondary">Download example floor plan</button>
+      <button id="clearFloorPlan" class="secondary">Clear imported plan</button>
+    </div>
+    <p id="floorPlanNote" class="small muted">No floor plan imported; using the building selected below.</p>
+  </section>
+
+  <section class="card">
     <h2>Run configuration</h2>
     <div class="controls">
       <div class="field">

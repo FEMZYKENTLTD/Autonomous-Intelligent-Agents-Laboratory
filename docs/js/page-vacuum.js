@@ -1,12 +1,13 @@
 // Vacuum Lab controller: configuration, stepping, rendering.
 
 import {
-  Action, VacuumScenario, preset, randomScenario, describePercept,
+  Action, GridLayout, VacuumScenario, preset, randomScenario, describePercept,
 } from "./core.js";
 import { VacuumSimulation } from "./vacuum.js";
 import { trainExactPolicy, trainLocalPolicy, TRAINING_CONFIG } from "./qlearning.js";
 import {
   AGENT_KINDS, downloadText, escapeHtml, fmt, makeAgent, renderBeliefGrid, renderVacuumGrid,
+  validateNumbers,
 } from "./ui.js";
 
 const $ = (id) => document.getElementById(id);
@@ -19,6 +20,7 @@ const maxStepsInput = $("maxSteps");
 
 let sim = null;
 let currentScenario = null;
+let customScenario = null; // imported floor plan, when present
 
 function randomFieldsVisible() {
   const random = scenarioSelect.value === "random";
@@ -27,9 +29,10 @@ function randomFieldsVisible() {
 
 function buildScenario() {
   const key = scenarioSelect.value;
-  const sensor = sensorSelect.value;
   let scenario;
-  if (key === "random") {
+  if (customScenario) {
+    scenario = customScenario;
+  } else if (key === "random") {
     scenario = randomScenario({
       rows: Number($("rows").value),
       cols: Number($("cols").value),
@@ -37,36 +40,69 @@ function buildScenario() {
       dirtDensity: 0.4,
       carpetDensity: 0.1,
       seed: Number($("seed").value),
-      sensor,
     });
   } else {
-    const base = preset(key);
-    scenario = new VacuumScenario({
-      name: base.name,
-      description: base.description,
-      layout: base.layout,
-      start: base.start,
-      dirt: Object.fromEntries(base.dirt),
-      sensor,
-      dirtSpawnRate: base.dirtSpawnRate,
-      seed: base.seed,
-      battery: base.battery,
-    });
+    scenario = preset(key);
   }
-  // Advanced run settings: a battery limit and dirt that re-appears over time.
-  const battery = $("battery").value ? Number($("battery").value) : null;
+  // Sensor mode, battery limit and dirt re-appearance apply to every building,
+  // including an imported floor plan.
   return new VacuumScenario({
     name: scenario.name,
     description: scenario.description,
     layout: scenario.layout,
     start: scenario.start,
     dirt: Object.fromEntries(scenario.dirt),
-    sensor: scenario.sensor,
+    sensor: sensorSelect.value,
     dirtSpawnRate: Number($("spawnRate").value),
     seed: scenario.seed,
-    battery,
+    battery: $("battery").value ? Number($("battery").value) : null,
   });
 }
+
+/** Build and validate a scenario from an imported floor plan JSON object. */
+function scenarioFromFloorPlan(data) {
+  if (!data || typeof data !== "object") throw new Error("the file must contain a JSON object");
+  const rows = Number(data.rows);
+  const cols = Number(data.cols);
+  if (!Number.isInteger(rows) || !Number.isInteger(cols) || rows < 1 || cols < 1 || rows > 30 || cols > 30) {
+    throw new Error("rows and cols must be whole numbers between 1 and 30");
+  }
+  const start = data.start;
+  if (!Array.isArray(start) || start.length !== 2 || !start.every(Number.isFinite)) {
+    throw new Error("start must be a [row, column] pair of numbers");
+  }
+  const layout = new GridLayout(rows, cols, {
+    obstacles: data.obstacles ?? [],
+    carpets: data.carpets ?? [],
+    walls: data.walls ?? [],
+    names: data.names ?? [],
+  });
+  if (!layout.isFree(start)) throw new Error("the start room must be inside the grid and not an obstacle");
+  return new VacuumScenario({
+    name: data.name ?? "Imported floor plan",
+    description: data.description ?? "Imported floor plan.",
+    layout,
+    start,
+    dirt: data.dirt ?? {},
+    sensor: data.sensor ?? "local",
+    dirtSpawnRate: data.dirt_spawn_rate ?? 0,
+    seed: data.seed ?? 0,
+    battery: data.battery ?? null,
+  });
+}
+
+const EXAMPLE_FLOOR_PLAN = {
+  name: "Example studio office",
+  description: "A small office to try the floor plan import.",
+  rows: 4,
+  cols: 5,
+  start: [0, 0],
+  obstacles: [[1, 2], [2, 2]],
+  carpets: [[0, 1], [3, 4]],
+  walls: [[[0, 1], [0, 2]]],
+  dirt: { "0,0": 1, "2,4": 2, "3,0": 1 },
+  sensor: "local",
+};
 
 /** A small policy so the learning agent can run in the lab without a wait. */
 function quickPolicy(scenario) {
@@ -83,6 +119,11 @@ function quickPolicy(scenario) {
 }
 
 function resetRun() {
+  if (!validateNumbers()) {
+    $("configNote").textContent =
+      "Please correct the highlighted inputs: each number must be within the range described in its help text.";
+    return;
+  }
   currentScenario = buildScenario();
   const kind = agentSelect.value;
   let policy = null;
@@ -235,6 +276,57 @@ $("run").addEventListener("click", () => {
   if (!sim.finished) sim.run();
   render();
 });
+
+$("floorPlanFile").addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    customScenario = scenarioFromFloorPlan(data);
+    $("floorPlanNote").textContent =
+      `Imported floor plan: ${customScenario.name} (${customScenario.layout.rows}x${customScenario.layout.cols}).`;
+    resetRun();
+  } catch (error) {
+    $("floorPlanNote").textContent = `Could not import the floor plan: ${error.message}`;
+  }
+});
+
+$("exampleFloorPlan").addEventListener("click", () =>
+  downloadText("example-floor-plan.json", JSON.stringify(EXAMPLE_FLOOR_PLAN, null, 2), "application/json")
+);
+
+$("clearFloorPlan").addEventListener("click", () => {
+  customScenario = null;
+  $("floorPlanNote").textContent = "No floor plan imported; using the building selected below.";
+  $("floorPlanFile").value = "";
+  resetRun();
+});
+
+/** Apply a real-world example setup and rebuild the run. */
+function applyExample({ scenario, sensor, agent, battery, spawnRate }) {
+  if (scenario) {
+    scenarioSelect.value = scenario;
+    randomFieldsVisible();
+  }
+  if (sensor) sensorSelect.value = sensor;
+  if (agent) {
+    agentSelect.value = agent;
+    $("weightsField").hidden = agent !== "utility_based";
+  }
+  if (battery !== undefined) $("battery").value = battery;
+  if (spawnRate !== undefined) $("spawnRate").value = spawnRate;
+  resetRun();
+}
+
+$("exOffice").addEventListener("click", () =>
+  applyExample({ scenario: "office", sensor: "adjacent", agent: "utility_based", battery: 60, spawnRate: 0 })
+);
+$("exDirt").addEventListener("click", () =>
+  applyExample({ scenario: "apartment", sensor: "local", agent: "model_based", battery: "", spawnRate: 0.1 })
+);
+$("exRandomLearn").addEventListener("click", () =>
+  applyExample({ scenario: "random", sensor: "local", agent: "learning", battery: "", spawnRate: 0 })
+);
 
 randomFieldsVisible();
 $("weightsField").hidden = agentSelect.value !== "utility_based";

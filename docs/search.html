@@ -50,6 +50,34 @@
   </section>
 
   <section class="card">
+    <h2>Real-world examples</h2>
+    <p class="small">One-click setups for typical navigation situations.</p>
+    <div class="controls">
+      <button id="exRomania" class="secondary">Romania: cheapest route to Bucharest</button>
+      <button id="exCampus" class="secondary">Campus: compare search effort</button>
+      <button id="exTeaching" class="secondary">Teaching graph: BFS route</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Use your own map</h2>
+    <p class="small">
+      Import a location graph as JSON to search your own map. Each node needs a name and x/y
+      coordinates (used only to position it on the map), and each edge connects two node names with a
+      cost. Undirected edges work both ways unless you set "directed" to true.
+    </p>
+    <div class="controls">
+      <div class="field">
+        <label for="mapFile">Map JSON file</label>
+        <input type="file" id="mapFile" accept=".json,application/json">
+      </div>
+      <button id="exampleMap" class="secondary">Download example map</button>
+      <button id="clearMap" class="secondary">Clear imported map</button>
+    </div>
+    <p id="mapNote" class="small muted">No map imported; using the map selected below.</p>
+  </section>
+
+  <section class="card">
     <h2>Search configuration</h2>
     <div class="controls">
       <div class="field">
