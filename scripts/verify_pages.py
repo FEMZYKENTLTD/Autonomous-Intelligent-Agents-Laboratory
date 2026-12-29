@@ -86,7 +86,7 @@ CHECKS: dict[str, list[str]] = {
         "Agent Performance Analytics",
         "Five agents across many buildings",
         "Search across all pairs",
-        "Solve every start–destination pair",
+        "Solve every start-destination pair",
     ],
     "education": [
         "Educational Resources",

@@ -14,6 +14,7 @@ appropriate actions.
 ## Contents
 
 - [Quick start](#quick-start)
+- [Web app (GitHub Pages)](#web-app-github-pages)
 - [The two practical exercises](#the-two-practical-exercises)
 - [The five agent architectures](#the-five-agent-architectures)
 - [What the application does](#what-the-application-does)
@@ -41,6 +42,27 @@ streamlit run app.py
 Streamlit prints a local address, usually `http://localhost:8501`. No database or account is
 needed.
 
+## Web app (GitHub Pages)
+
+The `site/` folder is a self-contained client-side web app with the same agents, environments,
+search algorithms and Q-learning, ported to JavaScript. It computes entirely in the browser: no
+server, database or account is needed. The published site is served by GitHub Pages.
+
+- `index.html` - overview, lab links and assignment details
+- `vacuum.html` - step or run any of the five agents on a building
+- `search.html` - BFS, DFS, UCS and A* with search traces and hidden-block navigation
+- `compare.html` - all five agents side by side
+- `learning.html` - train and test an exact-layout or local-feature Q-learning policy
+
+To try it locally, serve the folder with any static file server, for example:
+
+```bash
+python -m http.server 8000 --directory site
+```
+
+The JavaScript random generator reproduces CPython's `random.Random` exactly (including SHA-512
+based string seeds), so seeded runs match the reference results in `docs/RESULTS.md`.
+
 ## The two practical exercises
 
 ### Exercise 1: vacuum-cleaner agent
@@ -63,7 +85,7 @@ and replans.
 
 | Architecture | Remembers | Chooses by | Stops by itself |
 | --- | --- | --- | --- |
-| Simple reflex | Nothing | Condition–action rules on the current percept | Only when boxed in |
+| Simple reflex | Nothing | Condition-action rules on the current percept | Only when boxed in |
 | Model-based reflex | A map of what it has seen | Rules over that map, backtracking when stuck | Yes |
 | Goal-based | Map, goal and plan | A breadth-first plan to the nearest room violating the goal | Yes |
 | Utility-based | Map and dirt estimates | Highest utility: dirt against energy, distance and time | Yes, when nothing is worth it |
@@ -104,7 +126,7 @@ The full tables are in [docs/RESULTS.md](docs/RESULTS.md).
 *Until clean* averages cover completed runs only. The reflex agent cannot tell when it has
 finished, so it keeps going until the 500-action limit.
 
-**Destination search, all 182 start–destination pairs on the campus map**
+**Destination search, all 182 start-destination pairs on the campus map**
 
 | Algorithm | Cheapest route found % | Mean cost ÷ optimal | Mean nodes expanded |
 | --- | --- | --- | --- |
@@ -183,12 +205,12 @@ renders the expected content. [docs/TESTING.md](docs/TESTING.md) describes the t
 
 - Hart, P. E., Nilsson, N. J., & Raphael, B. (1968). A formal basis for the heuristic
   determination of minimum cost paths. *IEEE Transactions on Systems Science and Cybernetics,
-  4*(2), 100–107. https://doi.org/10.1109/TSSC.1968.300136
+  4*(2), 100-107. https://doi.org/10.1109/TSSC.1968.300136
 - Russell, S. J., & Norvig, P. (2021). *Artificial intelligence: A modern approach* (4th ed.).
   Pearson.
 - Sutton, R. S., & Barto, A. G. (2018). *Reinforcement learning: An introduction* (2nd ed.).
   MIT Press.
-- Watkins, C. J. C. H., & Dayan, P. (1992). Q-learning. *Machine Learning, 8*(3–4), 279–292.
+- Watkins, C. J. C. H., & Dayan, P. (1992). Q-learning. *Machine Learning, 8*(3-4), 279-292.
   https://doi.org/10.1007/BF00992698
 
 The report gives the full reference list.

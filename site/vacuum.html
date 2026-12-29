@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vacuum Lab - AIAL Practical</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>Vacuum Lab</h1>
+  <p class="tagline">Exercise 1: five agent architectures cleaning a building, simulated live in your browser</p>
+  <nav class="site-nav">
+    <a href="index.html">Home</a>
+    <a href="vacuum.html" class="active">Vacuum Lab</a>
+    <a href="search.html">Search Lab</a>
+    <a href="compare.html">Compare Agents</a>
+    <a href="learning.html">Q-Learning</a>
+  </nav>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Run configuration</h2>
+    <div class="controls">
+      <div class="field">
+        <label for="scenario">Building</label>
+        <select id="scenario">
+          <option value="classic">Classic two-room</option>
+          <option value="studio" selected>Studio flat (3x3)</option>
+          <option value="apartment">Apartment</option>
+          <option value="office">Office floor</option>
+          <option value="maze">Corridor maze</option>
+          <option value="random">Random building</option>
+        </select>
+      </div>
+      <div class="field" id="randomRows" hidden>
+        <label for="rows">Rows</label>
+        <input type="number" id="rows" value="4" min="2" max="8">
+      </div>
+      <div class="field" id="randomCols" hidden>
+        <label for="cols">Columns</label>
+        <input type="number" id="cols" value="4" min="2" max="8">
+      </div>
+      <div class="field" id="randomSeed" hidden>
+        <label for="seed">Seed</label>
+        <input type="number" id="seed" value="7">
+      </div>
+      <div class="field">
+        <label for="sensor">Sensor mode</label>
+        <select id="sensor">
+          <option value="local">Local (current room)</option>
+          <option value="adjacent">Adjacent rooms</option>
+          <option value="full">Full building</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="agent">Agent</label>
+        <select id="agent">
+          <option value="simple_reflex">Simple Reflex</option>
+          <option value="model_based">Model-Based Reflex</option>
+          <option value="goal_based">Goal-Based</option>
+          <option value="utility_based" selected>Utility-Based</option>
+          <option value="learning">Learning (Q-learning)</option>
+        </select>
+      </div>
+      <div class="field" id="weightsField">
+        <label for="weights">Utility profile</label>
+        <select id="weights">
+          <option value="Balanced">Balanced</option>
+          <option value="Thorough">Thorough</option>
+          <option value="Energy saver">Energy saver</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="maxSteps">Step limit</label>
+        <input type="number" id="maxSteps" value="500" min="10" max="2000">
+      </div>
+      <button id="reset" class="secondary">Reset</button>
+      <button id="step" class="secondary">Step</button>
+      <button id="run">Run</button>
+    </div>
+    <p id="configNote" class="small muted"></p>
+  </section>
+
+  <section class="card">
+    <h2 id="runTitle">Building</h2>
+    <div class="grid-2">
+      <div>
+        <div id="grid" class="vac-grid"></div>
+        <div class="legend">
+          <span class="lg-agent">Agent</span>
+          <span class="lg-dirt">Dirt</span>
+          <span class="lg-carpet">Carpet (cost 2)</span>
+          <span class="lg-obstacle">Obstacle</span>
+        </div>
+      </div>
+      <div>
+        <div id="metrics" class="tiles"></div>
+        <h3>Percept</h3>
+        <p id="percept" class="small">Press Step or Run to begin.</p>
+        <h3>Decision</h3>
+        <div id="decision" class="small"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Action log</h2>
+    <div id="logWrap"><p class="muted">No actions yet.</p></div>
+  </section>
+</main>
+
+<footer class="student-block">
+  <h2>Assignment details</h2>
+  <dl>
+    <div><dt>Institution</dt><dd>LAGOS STATE UNIVERSITY, OJO</dd></div>
+    <div><dt>Student Name</dt><dd>KERIPE OLUFEMI BENUA</dd></div>
+    <div><dt>Matriculation Number</dt><dd>230591272</dd></div>
+    <div><dt>Course</dt><dd>CSE 437</dd></div>
+    <div><dt>Lecturer</dt><dd>Dr Oloyede</dd></div>
+    <div><dt>Date</dt><dd>DECEMBER 21ST, 2026</dd></div>
+  </dl>
+</footer>
+
+<script type="module" src="js/page-vacuum.js"></script>
+</body>
+</html>

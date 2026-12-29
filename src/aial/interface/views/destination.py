@@ -48,7 +48,7 @@ class Problem:
 
 def edge_label(graph: LocationGraph):
     def label(edge: tuple[str, str]) -> str:
-        return f"{edge[0]} – {edge[1]} ({graph.edge_cost(*edge):g})"
+        return f"{edge[0]} - {edge[1]} ({graph.edge_cost(*edge):g})"
 
     return label
 
@@ -268,8 +268,8 @@ def _trace_tab(problem: Problem) -> None:
     title = ALGORITHM_TITLES[problem.algorithm]
     (st.success if result.found else st.warning)(f"{title}: {result.message}")
     columns = st.columns(5)
-    columns[0].metric("Route cost", f"{result.cost:g}" if result.found else "–")
-    columns[1].metric("Moves", result.moves if result.found else "–")
+    columns[0].metric("Route cost", f"{result.cost:g}" if result.found else "-")
+    columns[1].metric("Moves", result.moves if result.found else "-")
     columns[2].metric("Nodes expanded", result.nodes_expanded)
     columns[3].metric("Nodes generated", result.generated)
     columns[4].metric("Largest frontier", result.max_frontier)
@@ -384,7 +384,7 @@ def _heuristic_tab(problem: Problem) -> None:
 def render() -> None:
     st.title("Destination Search")
     st.caption(
-        "Practical Exercise 2 — an agent that searches for a destination in a small environment: it "
+        "Practical Exercise 2 - an agent that searches for a destination in a small environment: it "
         "plans a route on its map, moves, senses blocked connections and replans."
     )
     state.get("nav_running", False)

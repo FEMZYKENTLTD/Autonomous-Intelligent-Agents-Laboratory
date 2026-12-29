@@ -8,7 +8,7 @@ implemented in `src/aial/`; the experimental results quoted at the end come from
 ## 1. The vacuum-cleaner world
 
 The environment is a grid of rooms separated by walls. Cells can be walls, ordinary floors or
-carpet (which is more expensive to move on). Rooms can hold dirt — up to three units per room —
+carpet (which is more expensive to move on). Rooms can hold dirt - up to three units per room -
 and may contain obstacles. Some passages do not exist at all, and a room can be unreachable.
 
 The environment holds the ground truth; agents never read it. They receive a `Percept` through
@@ -28,9 +28,9 @@ The environment holds the ground truth; agents never read it. They receive a `Pe
 
 **Sensors.** Three modes are available:
 
-- **local** — the dirt, exits and floor type of the current room;
-- **adjacent** — that, plus the same for the neighbouring rooms;
-- **full** — complete information about the whole building.
+- **local** - the dirt, exits and floor type of the current room;
+- **adjacent** - that, plus the same for the neighbouring rooms;
+- **full** - complete information about the whole building.
 
 The sensor mode is part of the experimental design, not an convenience: the difference between
 `local` and `full` is what separates an agent that *must* learn from an agent that can plan
@@ -43,17 +43,17 @@ which means the agent's beliefs can become stale.
 **Performance measure.** An episode ends when the agent declares the job done or hits the step
 limit (500 actions by default, so a run is bounded). The measure reports:
 
-- **Completion** — the percentage of runs in which every reachable room was left clean;
-- **Declared done** — how often the agent stopped by itself (reflex agents never do);
-- **Actions until clean / energy until clean** — averages over *completed* runs;
-- **Coverage** — the percentage of the floor that was visited;
-- **Wasted sucks** — SUCK actions that removed nothing.
+- **Completion** - the percentage of runs in which every reachable room was left clean;
+- **Declared done** - how often the agent stopped by itself (reflex agents never do);
+- **Actions until clean / energy until clean** - averages over *completed* runs;
+- **Coverage** - the percentage of the floor that was visited;
+- **Wasted sucks** - SUCK actions that removed nothing.
 
 ![The vacuum-cleaning decision loop](diagrams/vacuum_flow.png)
 
 ## 2. The five agent architectures
 
-![The perceive–think–act loop shared by all five agents](diagrams/perceive_loop.png)
+![The perceive-think-act loop shared by all five agents](diagrams/perceive_loop.png)
 
 All five agents implement the same interface: a `decide()` method that maps the current percept
 (plus whatever state the agent keeps) to an action, and returns a `Decision` that records what
@@ -99,7 +99,7 @@ depth-first sweep of a partially observed building.
 
 ### 2.3 Goal-based
 
-The agent has an explicit goal — *every accessible room explored and clean* — and tests it
+The agent has an explicit goal - *every accessible room explored and clean* - and tests it
 against its model. When the goal is not met it plans ahead: a **breadth-first search** over the
 internal model finds the shortest route to the nearest room that still violates the goal. The
 plan is followed step by step and recomputed when it becomes invalid, for example when the
@@ -120,7 +120,7 @@ U(r) = w_clean · C − w_remaining · (X − C)
 
 | Term | Meaning |
 | --- | --- |
-| `C` | cleaning effectiveness: expected dirt units the visit removes — the room's own dirt plus, for an unexplored room, the dirt expected in the rooms it is likely to reveal (the value of information) |
+| `C` | cleaning effectiveness: expected dirt units the visit removes - the room's own dirt plus, for an unexplored room, the dirt expected in the rooms it is likely to reveal (the value of information) |
 | `X` | expected dirt units in all reachable pending rooms |
 | `M` | movement cost: floor-weighted cost of the cheapest known route |
 | `D` | distance: number of moves on that route |
@@ -158,10 +158,10 @@ an implementation defect.
 The learning agent keeps a world model (to build its state) but *which action to take in each
 state is learned from reward*, not hand-coded. In Russell and Norvig's terms:
 
-- **performance element** — epsilon-greedy selection from the Q-table;
-- **learning element** — the Q-learning update;
-- **critic** — the reward model below;
-- **problem generator** — epsilon exploration during training.
+- **performance element** - epsilon-greedy selection from the Q-table;
+- **learning element** - the Q-learning update;
+- **critic** - the reward model below;
+- **problem generator** - epsilon exploration during training.
 
 The Q-learning update is:
 
@@ -196,12 +196,12 @@ building and cannot therefore know that nothing needs cleaning without planning.
 The choice of state decides what Q-learning can and cannot learn. Two representations are
 provided.
 
-**Exact layout state** — `(room, set of rooms confirmed clean, is the current room dirty)`. With
+**Exact layout state** - `(room, set of rooms confirmed clean, is the current room dirty)`. With
 independent random dirt this is a sufficient statistic, so the optimal policy for that building is
 representable. The table grows as `2^rooms`, so it is limited to small buildings and does not
 transfer to other layouts.
 
-**Local features** — `(current room dirty, the four neighbouring exits, direction of the nearest
+**Local features** - `(current room dirty, the four neighbouring exits, direction of the nearest
 room still needing attention according to the agent's own map)`. This is tiny and it *transfers*
 to unseen layouts, which is what makes it the interesting case. The cost is that part of the
 problem-solving lives in the hand-designed **guidance** feature: the direction is computed by path
@@ -261,7 +261,7 @@ result is checked against uniform-cost search on every problem in the benchmark.
 ### Supervised imitation
 
 A decision tree (scikit-learn, depth ≤ 8) is trained on the decisions of the goal-based agent:
-each decision becomes a labelled example, features → action. This contrasts with Q-learning —
+each decision becomes a labelled example, features → action. This contrasts with Q-learning -
 supervised learning copies a teacher and needs labelled examples, reinforcement learning discovers
 behaviour from reward alone. The tree is readable as text, which is itself part of the
 demonstration.
@@ -289,7 +289,7 @@ are in [docs/RESULTS.md](RESULTS.md).
 The reflex agent never declares the job done; every other agent does. Averages over completed
 runs only.
 
-**Search, all 182 start–destination pairs on the campus map.**
+**Search, all 182 start-destination pairs on the campus map.**
 
 | Algorithm | Cheapest route found % | Mean cost ÷ optimal | Mean nodes expanded |
 | --- | --- | --- | --- |

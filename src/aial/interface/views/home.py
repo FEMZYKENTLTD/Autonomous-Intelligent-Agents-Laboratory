@@ -56,7 +56,7 @@ def render() -> None:
             components.card(theory["title"], summaries[theory["kind"]])
     page_link("architectures", "Study and demonstrate the architectures")
 
-    st.subheader("The perceive–decide–act cycle")
+    st.subheader("The perceive-decide-act cycle")
     st.graphviz_chart(LOOP_DIAGRAM, width="stretch")
     st.markdown(
         "Every action in AIAL is explained from the variables the agent actually used: what it "

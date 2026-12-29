@@ -60,7 +60,7 @@ def _show(path: Path) -> None:
     parts = _MERMAID.split(path.read_text(encoding="utf-8"))
     for index, part in enumerate(parts):
         if index % 2:
-            with st.expander("Diagram source (Mermaid — GitHub renders it as a diagram)"):
+            with st.expander("Diagram source (Mermaid - GitHub renders it as a diagram)"):
                 st.code(part, language="text")
         else:
             _prose(part, path.parent)

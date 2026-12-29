@@ -126,7 +126,7 @@ def _agent_benchmark() -> None:
 
 def _search_benchmark() -> None:
     key = st.selectbox("Map", ["campus", "romania", "teaching"], key="analytics_map")
-    if st.button("Solve every start–destination pair", type="primary"):
+    if st.button("Solve every start-destination pair", type="primary"):
         graph = map_preset(key)
         with st.spinner("Searching…"):
             st.session_state.search_benchmark = (key, benchmark_search(graph))

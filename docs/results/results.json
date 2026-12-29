@@ -662,7 +662,7 @@
    "Route walked": "Main Gate → Admin Block → Library → Computer Lab → Engineering → Innovation Hub"
   },
   {
-   "Hidden blocked paths": "Computer Lab–Engineering",
+   "Hidden blocked paths": "Computer Lab-Engineering",
    "Outcome": "arrived",
    "Distance walked (m)": 830,
    "Moves": 6,
@@ -670,7 +670,7 @@
    "Route walked": "Main Gate → Admin Block → Library → Computer Lab → Health Centre → Science Block → Innovation Hub"
   },
   {
-   "Hidden blocked paths": "Computer Lab–Engineering and Library–Computer Lab",
+   "Hidden blocked paths": "Computer Lab-Engineering and Library-Computer Lab",
    "Outcome": "arrived",
    "Distance walked (m)": 945,
    "Moves": 7,

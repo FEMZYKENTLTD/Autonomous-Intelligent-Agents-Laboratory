@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Q-Learning - AIAL Practical</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>Q-Learning</h1>
+  <p class="tagline">Train a vacuum-cleaning policy in your browser and watch held-out evaluation improve</p>
+  <nav class="site-nav">
+    <a href="index.html">Home</a>
+    <a href="vacuum.html">Vacuum Lab</a>
+    <a href="search.html">Search Lab</a>
+    <a href="compare.html">Compare Agents</a>
+    <a href="learning.html" class="active">Q-Learning</a>
+  </nav>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Training configuration</h2>
+    <div class="controls">
+      <div class="field">
+        <label for="representation">State representation</label>
+        <select id="representation">
+          <option value="exact" selected>Exact layout (one building)</option>
+          <option value="local">Local features (transfers to new buildings)</option>
+        </select>
+      </div>
+      <div class="field" id="buildingField">
+        <label for="building">Training building</label>
+        <select id="building"></select>
+      </div>
+      <div class="field" id="sensorField" hidden>
+        <label for="sensor">Sensor mode</label>
+        <select id="sensor">
+          <option value="local">Local (current room)</option>
+          <option value="adjacent">Adjacent rooms</option>
+          <option value="full">Full building</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="episodes">Episodes</label>
+        <input type="number" id="episodes" value="500" min="50" max="5000">
+      </div>
+      <div class="field">
+        <label for="maxSteps">Max steps per episode</label>
+        <input type="number" id="maxSteps" value="120" min="20" max="300">
+      </div>
+      <div class="field">
+        <label for="dirtProbability">Dirt probability</label>
+        <input type="number" id="dirtProbability" value="0.5" min="0.1" max="1" step="0.1">
+      </div>
+      <div class="field">
+        <label for="seed">Seed</label>
+        <input type="number" id="seed" value="7">
+      </div>
+      <div class="field">
+        <label for="evaluateEvery">Evaluate every</label>
+        <input type="number" id="evaluateEvery" value="100" min="0" max="1000">
+      </div>
+      <button id="train">Train policy</button>
+    </div>
+    <p id="trainNote" class="small muted"></p>
+    <progress id="trainProgress" max="1" value="0" hidden></progress>
+  </section>
+
+  <section class="card">
+    <h2>Trained policy</h2>
+    <div id="policyResult"><p class="muted">Press Train policy to learn a Q-table.</p></div>
+    <h3>Evaluation over training</h3>
+    <canvas id="evalCanvas" class="graph"></canvas>
+    <div id="evalWrap"></div>
+  </section>
+
+  <section class="card">
+    <h2>Test the learned policy</h2>
+    <div class="controls">
+      <div class="field" id="testField">
+        <label for="testScenario">Building</label>
+        <select id="testScenario"></select>
+      </div>
+      <button id="testRun" class="secondary">Run learned policy</button>
+    </div>
+    <p id="testNote" class="small muted"></p>
+    <div class="grid-2">
+      <div id="testGrid" class="vac-grid"></div>
+      <div>
+        <div id="testMetrics" class="tiles"></div>
+        <p id="testFinish" class="small"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="student-block">
+  <h2>Assignment details</h2>
+  <dl>
+    <div><dt>Institution</dt><dd>LAGOS STATE UNIVERSITY, OJO</dd></div>
+    <div><dt>Student Name</dt><dd>KERIPE OLUFEMI BENUA</dd></div>
+    <div><dt>Matriculation Number</dt><dd>230591272</dd></div>
+    <div><dt>Course</dt><dd>CSE 437</dd></div>
+    <div><dt>Lecturer</dt><dd>Dr Oloyede</dd></div>
+    <div><dt>Date</dt><dd>DECEMBER 21ST, 2026</dd></div>
+  </dl>
+</footer>
+
+<script type="module" src="js/page-learning.js"></script>
+</body>
+</html>

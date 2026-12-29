@@ -168,8 +168,8 @@ def all_pairs() -> dict[str, list[dict]]:
 def replanning() -> list[dict]:
     cases = {
         "nothing blocked": [],
-        "Computer Lab–Engineering": [("Computer Lab", "Engineering")],
-        "Computer Lab–Engineering and Library–Computer Lab": [
+        "Computer Lab-Engineering": [("Computer Lab", "Engineering")],
+        "Computer Lab-Engineering and Library-Computer Lab": [
             ("Computer Lab", "Engineering"),
             ("Library", "Computer Lab"),
         ],
@@ -314,7 +314,7 @@ def md_table(rows: list[dict], columns: list[str] | None = None) -> str:
 
     def cell(value) -> str:
         if value is None:
-            return "–"
+            return "-"
         if isinstance(value, bool):
             return "yes" if value else "no"
         if isinstance(value, float):
@@ -391,7 +391,7 @@ def markdown(results: dict) -> str:
     for title, rows in results["single_searches"].items():
         parts += [f"**{title}**", md_table(rows)]
     parts += [
-        "## 6. Destination search: every start–destination pair",
+        "## 6. Destination search: every start-destination pair",
         "*Cheapest route %* is the share of problems where the algorithm found a route as cheap "
         "as the optimum (computed by uniform-cost search).",
     ]
@@ -417,7 +417,7 @@ def markdown(results: dict) -> str:
                 f"{entry['optimal_mean_actions']:g} actions."
             )
         parts += [
-            f"**{label}** — {entry['episodes']:,} episodes, {entry['states']:,} states, "
+            f"**{label}** - {entry['episodes']:,} episodes, {entry['states']:,} states, "
             f"{entry['q_updates']:,} Q-updates, {entry['held_out_situations']} held-out "
             "situations",
             md_table(entry["rows"]),

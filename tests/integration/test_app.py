@@ -106,7 +106,7 @@ def test_analytics_benchmarks():
     next(n for n in app.number_input if n.label == "Buildings").set_value(8)
     click(app, "Run benchmark")
     assert len(app.session_state.agent_runs[1]) == 40
-    click(app, "Solve every start–destination pair")
+    click(app, "Solve every start-destination pair")
 
 
 def test_vacuum_custom_environment_and_weights():

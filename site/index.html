@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIAL Practical - Autonomous Intelligent Agents Laboratory</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>Autonomous Intelligent Agents Laboratory</h1>
+  <p class="tagline">CSE 437 practical: vacuum-cleaner agents, destination search and Q-learning, running live in your browser</p>
+  <nav class="site-nav">
+    <a href="index.html" class="active">Home</a>
+    <a href="vacuum.html">Vacuum Lab</a>
+    <a href="search.html">Search Lab</a>
+    <a href="compare.html">Compare Agents</a>
+    <a href="learning.html">Q-Learning</a>
+  </nav>
+</header>
+
+<main>
+  <section class="card">
+    <h2>About this practical</h2>
+    <p class="lead">
+      This site is a working implementation of the AIAL practical project, not a static write-up.
+      Every simulation, search and training run below is computed in your browser with JavaScript
+      ports of the project's Python package. The random number generator and SHA-512 implementation
+      reproduce CPython exactly, so seeded runs match the reference results in
+      <code>docs/RESULTS.md</code>.
+    </p>
+    <div class="grid-2">
+      <div>
+        <h3>Exercise 1: vacuum-cleaner agent</h3>
+        <ul class="tight">
+          <li>Five agent architectures: simple reflex, model-based reflex, goal-based, utility-based and a Q-learning agent.</li>
+          <li>Five buildings plus reproducible random buildings, three sensor modes and an energy model.</li>
+          <li>Step through any run and inspect the percept, the decision rule and the action log.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Exercise 2: destination-search agent</h3>
+        <ul class="tight">
+          <li>Breadth-first, depth-first, uniform-cost and A* search on weighted location graphs.</li>
+          <li>Romania road map, university campus and a small teaching graph.</li>
+          <li>A navigating agent that discovers hidden blocked connections and replans.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Open a lab</h2>
+    <table class="data">
+      <tr><th>Page</th><th>What you can do</th></tr>
+      <tr>
+        <td><a href="vacuum.html">Vacuum Lab</a></td>
+        <td>Pick a building, sensor mode and agent, then step or run a cleaning simulation and watch the grid, percept and decision change.</td>
+      </tr>
+      <tr>
+        <td><a href="search.html">Search Lab</a></td>
+        <td>Run BFS, DFS, UCS and A* between two locations, inspect the search trace, and navigate with hidden road blocks.</td>
+      </tr>
+      <tr>
+        <td><a href="compare.html">Compare Agents</a></td>
+        <td>Run all five agents on the same building and compare steps, energy, bumps and coverage.</td>
+      </tr>
+      <tr>
+        <td><a href="learning.html">Q-Learning</a></td>
+        <td>Train an exact-layout or local-feature policy, watch evaluation improve, and test the learned policy.</td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Notes and limitations</h2>
+    <ul class="tight">
+      <li>The local-feature state contains a hand-designed "guidance" feature (direction of the nearest pending room), so part of the problem solving is designed in rather than learned.</li>
+      <li>Stopping is decided by a goal test over the agent's own map; it is not learned by Q-learning.</li>
+      <li>Q-learning convergence is noisy: individual episodes vary even though the evaluation trend is clear.</li>
+      <li>The utility-based agent scores one target ahead; it does not dominate every other agent on every building.</li>
+      <li>Browsers are single-threaded, so very large training runs can pause the page for a few seconds.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="student-block">
+  <h2>Assignment details</h2>
+  <dl>
+    <div><dt>Institution</dt><dd>LAGOS STATE UNIVERSITY, OJO</dd></div>
+    <div><dt>Student Name</dt><dd>KERIPE OLUFEMI BENUA</dd></div>
+    <div><dt>Matriculation Number</dt><dd>230591272</dd></div>
+    <div><dt>Course</dt><dd>CSE 437</dd></div>
+    <div><dt>Lecturer</dt><dd>Dr Oloyede</dd></div>
+    <div><dt>Date</dt><dd>DECEMBER 21ST, 2026</dd></div>
+  </dl>
+</footer>
+</body>
+</html>

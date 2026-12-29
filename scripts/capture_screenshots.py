@@ -135,7 +135,7 @@ def capture(browser: Browser) -> None:
 
     browser.open("destination", 1150)
     browser.page.get_by_text("Obstacles and blocked paths").click()
-    browser.choose("Hidden blockages", "Computer Lab – Engineering (125)")
+    browser.choose("Hidden blockages", "Computer Lab - Engineering (125)")
     # the dotted red edge is drawn once the app has rebuilt the agent with the blockage
     browser.page.get_by_text("Press Step or Start").wait_for()
     wait_idle(browser.page, 2.0)

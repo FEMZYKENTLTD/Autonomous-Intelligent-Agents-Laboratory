@@ -31,13 +31,13 @@ decides.
 
 **Environment.** The *Building* selector offers:
 
-- **Preset** — the classic two-room world, a studio flat, an apartment, an office floor or a
+- **Preset** - the classic two-room world, a studio flat, an apartment, an office floor or a
   corridor maze;
-- **Random** — a randomised floor of the chosen size (width and height up to 30 × 30), with a
+- **Random** - a randomised floor of the chosen size (width and height up to 30 × 30), with a
   wall density slider and a dirt ratio;
-- **Upload JSON** — paste or load a scenario description; the app reports whether it parsed.
+- **Upload JSON** - paste or load a scenario description; the app reports whether it parsed.
 
-Additional *Environment options* are the number of dirt units per room (1–3), a toggle for
+Additional *Environment options* are the number of dirt units per room (1-3), a toggle for
 randomly re-dirtying rooms, the battery size and the sensor range (local, or full information
 about the whole building).
 
@@ -59,7 +59,7 @@ agent can tell that a previously clean room became dirty (or that a passage it k
 while the reflex agent only sees the current room.
 
 **Inside the agent.** The *Agent's internal state* panel shows what the agent currently believes
-about the world — the map it has built, the dirt it has seen and the energy it has spent. For the
+about the world - the map it has built, the dirt it has seen and the energy it has spent. For the
 model-based, goal-based and utility-based agents this is exactly the state space of the theory.
 The *Action history* panel explains each step: what the agent observed, what it knew, its
 objective, the actions available, the action it chose, the reason, the outcome and what it
@@ -86,9 +86,9 @@ origin; *Destination* names the goal.
 
 **Obstacles and blocked paths.** Passages can be blocked in three ways:
 
-- **Blocked connections** — a set of graph edges that cannot be traversed;
-- **Blocked locations** — whole locations that cannot be entered;
-- **Hidden blockages** — edges that the agent does not know about. The agent discovers one only
+- **Blocked connections** - a set of graph edges that cannot be traversed;
+- **Blocked locations** - whole locations that cannot be entered;
+- **Hidden blockages** - edges that the agent does not know about. The agent discovers one only
   when it stands next to the blocked edge, at which point it searches again.
 
 **Algorithm and heuristic.** The algorithm selector offers BFS, DFS, UCS and A*. The A* heuristic
@@ -100,11 +100,11 @@ inadmissible heuristic can be observed on the cost of the route found.
 
 **Tabs.**
 
-- **Agent journey** — the map with the route the agent actually walked, the marked blockages and
+- **Agent journey** - the map with the route the agent actually walked, the marked blockages and
   the distance walked;
-- **Search trace** — the frontier and the expanded nodes of the current search, step by step,
+- **Search trace** - the frontier and the expanded nodes of the current search, step by step,
   with the number of expansions;
-- **Heuristic check** — the heuristic value of every location against the optimal cost, which is
+- **Heuristic check** - the heuristic value of every location against the optimal cost, which is
   how admissibility is demonstrated.
 
 ![The search trace](screenshots/destination_search_trace.png)
@@ -122,10 +122,10 @@ to give a stable measurement of the search overhead.
 **Vacuum cleaning (Q-learning).** Choose the building, the number of episodes, and the learning
 rate α, discount γ and exploration rate ε. Choose the state representation:
 
-- **Local features** — the features the agent can actually compute from its local sensors (dirt
+- **Local features** - the features the agent can actually compute from its local sensors (dirt
   in the current room, walls and carpets around it, and whether the neighbouring rooms are dirty).
   The table is only valid when the agent has the sensors to observe those features.
-- **Exact layout state** — the full grid and dirt configuration. This state is small and fully
+- **Exact layout state** - the full grid and dirt configuration. This state is small and fully
   observable, but is not available to a local-sensor agent.
 
 Press **Train**. The page shows the reward over training, the held-out completion percentage at
@@ -148,7 +148,7 @@ first; the page then runs every agent over each building and shows, per agent, t
 percentage, the number of actions, energy, coverage and the waste of empty sucks. The result
 table can be downloaded as CSV.
 
-**Search across all pairs.** Runs every algorithm over every start–destination pair of a map and
+**Search across all pairs.** Runs every algorithm over every start-destination pair of a map and
 reports the proportion of pairs solved, the proportion in which the cheapest route is found, the
 mean and worst cost ratio against the optimal solution, and the mean number of nodes expanded.
 The *Run all-pairs benchmark* button starts it.
@@ -158,7 +158,7 @@ The *Run all-pairs benchmark* button starts it.
 ## 7. Educational Resources
 
 Reference material in six tabs: **Core concepts** (agent, environment, percept, action, the
-perceive–think–act loop, PEAS), **PEAS and environment** (how the two exercises are described
+perceive-think-act loop, PEAS), **PEAS and environment** (how the two exercises are described
 in PEAS terms, with their environment properties), **Agents**, **Search**, **Q-learning** and
 **References** (the full bibliography).
 

@@ -438,7 +438,7 @@ def _by_agent(table: pd.DataFrame) -> pd.DataFrame:
 
     def text(value: object) -> str:
         if value is None or (isinstance(value, float) and pd.isna(value)):
-            return "—"
+            return "-"
         if isinstance(value, (bool, np.bool_)):
             return "Yes" if value else "No"
         return f"{value:g}"
@@ -507,7 +507,7 @@ def _comparison(setup: Setup) -> None:
 def render() -> None:
     st.title("Vacuum Cleaner Simulation")
     st.caption(
-        "Practical Exercise 1 — identify whether a room is dirty or clean and select an "
+        "Practical Exercise 1 - identify whether a room is dirty or clean and select an "
         "appropriate action."
     )
     state.get("vac_running", False)

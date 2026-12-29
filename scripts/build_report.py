@@ -161,11 +161,11 @@ def chart_all_pairs(data: dict[str, list[dict]], out: Path) -> Path:
     axes[0].set_xticks([i + 0.4 for i in range(len(algorithms))])
     axes[0].set_xticklabels(labels)
     axes[0].set_ylabel("Mean cost ÷ optimal")
-    axes[0].set_title("Cost ratio on every start–destination pair")
+    axes[0].set_title("Cost ratio on every start-destination pair")
     axes[1].set_xticks([i + 0.4 for i in range(len(algorithms))])
     axes[1].set_xticklabels(labels)
     axes[1].set_ylabel("Mean nodes expanded")
-    axes[1].set_title("Search effort on every start–destination pair")
+    axes[1].set_title("Search effort on every start-destination pair")
     axes[0].legend(frameon=False, fontsize=7)
     figure.tight_layout()
     figure.savefig(out, dpi=200)
@@ -291,9 +291,15 @@ def build(results_path: Path, out: Path) -> None:
     subtitle.alignment = WD_ALIGN_PARAGRAPH.CENTER
     meta = document.add_paragraph()
     meta.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    meta.add_run("Course: CSE 437 — Autonomous Intelligent Agents\n").italic = True
-    meta.add_run("Prepared by FEMZYKENTLTD\n").italic = True
-    meta.add_run("December 2026\n").italic = True
+    for line in (
+        "Institution: LAGOS STATE UNIVERSITY, OJO",
+        "Student Name: KERIPE OLUFEMI BENUA",
+        "Matriculation Number: 230591272",
+        "Course: CSE 437",
+        "Lecturer: Dr Oloyede",
+        "Date: DECEMBER 21ST, 2026",
+    ):
+        meta.add_run(line + "\n").italic = True
     document.add_page_break()
 
     # -- contents
@@ -323,8 +329,8 @@ def build(results_path: Path, out: Path) -> None:
         "laboratory implements two practical exercises from artificial intelligence: a vacuum-cleaner "
         "agent that must clean a building it can only partly observe, and a destination-search agent "
         "that must find a route through a weighted map. Both are run against the five classical agent "
-        "architectures — the simple reflex agent, the model-based reflex agent, the goal-based agent, "
-        "the utility-based agent and the learning agent — and against the classical search algorithms "
+        "architectures - the simple reflex agent, the model-based reflex agent, the goal-based agent, "
+        "the utility-based agent and the learning agent - and against the classical search algorithms "
         "(breadth-first, depth-first, uniform-cost and A* search)."
     )
     document.add_paragraph(
@@ -405,7 +411,7 @@ def build(results_path: Path, out: Path) -> None:
             {
                 "Architecture": "Model-based reflex",
                 "Internal state": "Discovered rooms, exits, dirt, visit counts, movement history",
-                "How it chooses": "Rules R1–R6 over the percept and the model",
+                "How it chooses": "Rules R1-R6 over the percept and the model",
                 "Stops by itself": "Yes",
             },
             {
@@ -504,7 +510,7 @@ def build(results_path: Path, out: Path) -> None:
         "selection is epsilon-greedy with random tie-breaking, so an untrained table behaves as a "
         "uniform random walk."
     )
-    document.add_paragraph("The critic — the reward model that defines what is learned — is:")
+    document.add_paragraph("The critic - the reward model that defines what is learned - is:")
     _add_table(
         document,
         [
@@ -544,7 +550,7 @@ def build(results_path: Path, out: Path) -> None:
     document.add_heading("5.4 Supervised imitation", level=2)
     document.add_paragraph(
         "A decision tree is trained on the decisions of the goal-based agent: each decision becomes a "
-        "labelled example, features against action. This is contrasted with Q-learning — supervised "
+        "labelled example, features against action. This is contrasted with Q-learning - supervised "
         "learning copies a teacher and needs labelled examples, reinforcement learning discovers "
         "behaviour from reward alone. The guidance feature summarises the teacher's planning, and "
         "removing it measures what that feature contributes."
@@ -574,7 +580,7 @@ def build(results_path: Path, out: Path) -> None:
     document.add_paragraph(
         "Averages for actions and energy cover completed runs only. The reflex agent completes 96 % of "
         "the buildings and never declares the job done; the other four complete all of them. Its "
-        "coverage is high (99.4 %) because it keeps walking, so it visits nearly every room — the "
+        "coverage is high (99.4 %) because it keeps walking, so it visits nearly every room - the "
         "wasted effort is in the repeated moves and the inability to stop."
     )
     with tempfile.TemporaryDirectory() as work:
@@ -628,15 +634,15 @@ def build(results_path: Path, out: Path) -> None:
         "demonstration of what each guarantee means in practice."
     )
 
-    document.add_heading("6.6 Every start–destination pair", level=2)
+    document.add_heading("6.6 Every start-destination pair", level=2)
     for index, (map_name, rows) in enumerate(all_pairs.items(), start=1):
-        _add_table(document, rows, f"Table {12 + index}. {map_name}: every ordered start–destination pair")
+        _add_table(document, rows, f"Table {12 + index}. {map_name}: every ordered start-destination pair")
     document.add_paragraph(
         "A single problem can be lucky for an algorithm, so the benchmark solves every ordered pair of "
         "locations on each map. Breadth-first search always solves the problems but finds a cheapest "
         "route on only 66.5 % of the campus pairs; depth-first search finds one on 14.8 %. Uniform-cost "
         "search and A* find a cheapest route on every pair on every map. A* expands fewer nodes than "
-        "uniform-cost search in every case — 2.96 against 7.00 on the campus map — and its advantage "
+        "uniform-cost search in every case - 2.96 against 7.00 on the campus map - and its advantage "
         "is largest where the heuristic is informative."
     )
     with tempfile.TemporaryDirectory() as work:
@@ -644,7 +650,7 @@ def build(results_path: Path, out: Path) -> None:
         _add_figure(
             document,
             chart_all_pairs(all_pairs, work / "pairs.png"),
-            "Figure 14. Cost ratio and nodes expanded on every start–destination pair.",
+            "Figure 14. Cost ratio and nodes expanded on every start-destination pair.",
         )
 
     document.add_heading("6.7 Blocked paths and replanning", level=2)
@@ -713,7 +719,7 @@ def build(results_path: Path, out: Path) -> None:
     document.add_paragraph(
         "The experiments separate the architectures along three axes: how much of the world the agent "
         "keeps, how far ahead it reasons, and where its knowledge comes from. The reflex agent keeps "
-        "nothing, so it is cheap and transparent but cannot finish a job it cannot see the end of — its "
+        "nothing, so it is cheap and transparent but cannot finish a job it cannot see the end of - its "
         "96 % completion comes from walking until the step limit, not from knowing when it is done. The "
         "model-based agent keeps a model built from percepts alone and gains partial observability, at "
         "the cost of a depth-first sweep that revisits rooms. The goal-based agent plans one step "

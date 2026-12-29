@@ -41,7 +41,7 @@ the guarantees each one makes: BFS returns the shortest path in connections but 
 cheapest, UCS and A* return a cheapest path, DFS is complete but not optimal, A* re-opens a node
 when a cheaper route is found and the heuristic admissibility and consistency checks agree with the
 algorithm's optimality on the built-in maps. Agent tests check that each architecture produces the
-decisions its own rules require — for example that the reflex agent never declares the job done,
+decisions its own rules require - for example that the reflex agent never declares the job done,
 that the goal-based agent replans when its target becomes clean, and that the utility agent picks
 the action its utility function scores highest.
 
@@ -49,7 +49,7 @@ the action its utility function scores highest.
 building and must finish it clean, with the expected finish reason. The action log is checked
 against the reported metrics (the number of steps, the number of SUCK actions, the final energy).
 Dirt that re-appears is cleaned once the agent can sense it. An exhausted battery stops the run.
-Scenarios saved to JSON are reloaded and give the same results. Every start–destination pair on the
+Scenarios saved to JSON are reloaded and give the same results. Every start-destination pair on the
 campus map is reached by every algorithm.
 
 **Interface tests** drive the Streamlit pages with `AppTest`, asserting that no exception is raised
@@ -75,8 +75,8 @@ The numbers in [docs/RESULTS.md](RESULTS.md) are not typed in: they are produced
 
 `scripts/capture_screenshots.py` starts the application headlessly, drives each page with
 Playwright, and writes the screenshots in `docs/screenshots/`. The script asserts that each page
-reached the state it is supposed to show — a page that rendered without an error but showed the
-wrong thing fails the script — and then the images are reviewed by eye.
+reached the state it is supposed to show - a page that rendered without an error but showed the
+wrong thing fails the script - and then the images are reviewed by eye.
 
 `scripts/verify_pages.py` checks the same pages mechanically. It opens each page, performs the
 interactions needed to reveal the controls behind expanders and tabs, and asserts that the expected

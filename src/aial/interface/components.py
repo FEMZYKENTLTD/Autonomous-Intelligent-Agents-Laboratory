@@ -52,7 +52,7 @@ def decision_items(record: StepRecord) -> list[tuple[str, str]]:
         ("2. What it knows", decision.knowledge),
         ("3. Its objective", decision.objective),
         ("4. Available actions", ", ".join(a.value for a in decision.available_actions)),
-        ("5. Action chosen", f"{decision.action.value} — {decision.rule}"),
+        ("5. Action chosen", f"{decision.action.value} - {decision.rule}"),
         ("6. Why", decision.reason),
         ("7. Outcome", record.result.message),
         ("8. What it considers next", decision.next_consideration),

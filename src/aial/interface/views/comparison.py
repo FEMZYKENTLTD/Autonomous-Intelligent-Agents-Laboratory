@@ -149,7 +149,7 @@ def render() -> None:
         hide_index=True,
     )
 
-    st.subheader("Every start–destination pair on this map")
+    st.subheader("Every start-destination pair on this map")
     st.markdown(
         "One problem can be lucky for an algorithm. This solves all ordered pairs of locations "
         "and reports how often each algorithm found a cheapest route."

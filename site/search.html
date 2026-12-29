@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search Lab - AIAL Practical</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>Search Lab</h1>
+  <p class="tagline">Exercise 2: breadth-first, depth-first, uniform-cost and A* search on weighted location graphs</p>
+  <nav class="site-nav">
+    <a href="index.html">Home</a>
+    <a href="vacuum.html">Vacuum Lab</a>
+    <a href="search.html" class="active">Search Lab</a>
+    <a href="compare.html">Compare Agents</a>
+    <a href="learning.html">Q-Learning</a>
+  </nav>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Search configuration</h2>
+    <div class="controls">
+      <div class="field">
+        <label for="map">Map</label>
+        <select id="map">
+          <option value="romania" selected>Romania road map</option>
+          <option value="campus">University campus</option>
+          <option value="teaching">Teaching graph</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="algorithm">Algorithm</label>
+        <select id="algorithm">
+          <option value="bfs">Breadth-First Search</option>
+          <option value="dfs">Depth-First Search</option>
+          <option value="ucs">Uniform-Cost Search</option>
+          <option value="astar" selected>A* Search</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="heuristic">Heuristic (A*)</label>
+        <select id="heuristic"></select>
+      </div>
+      <div class="field">
+        <label for="start">Start</label>
+        <select id="start"></select>
+      </div>
+      <div class="field">
+        <label for="goal">Destination</label>
+        <select id="goal"></select>
+      </div>
+      <button id="runSearch">Run search</button>
+    </div>
+    <p id="searchNote" class="small muted"></p>
+  </section>
+
+  <section class="card">
+    <h2>Result</h2>
+    <div id="searchResult"><p class="muted">Press Run search to compute a route.</p></div>
+    <canvas id="graphCanvas" class="graph"></canvas>
+    <div id="graphLegend" class="legend">
+      <span>Start</span><span>Destination</span><span>Explored</span><span>Route</span>
+    </div>
+    <h3>Search trace</h3>
+    <div id="traceWrap"></div>
+  </section>
+
+  <section class="card">
+    <h2>Destination agent with hidden blocks</h2>
+    <p class="small">
+      Tick connections to hide from the agent's map. The agent only learns a block when it stands next to it,
+      then replans with the selected algorithm. Use the same start and destination as above.
+    </p>
+    <div id="edgeList" class="small"></div>
+    <div class="controls" style="margin-top: 12px">
+      <button id="buildNav" class="secondary">Build agent</button>
+      <button id="navStep" class="secondary">Step</button>
+      <button id="navRun">Run navigation</button>
+    </div>
+    <div id="navResult" style="margin-top: 12px"><p class="muted">Build the agent to begin navigating.</p></div>
+    <canvas id="navCanvas" class="graph"></canvas>
+  </section>
+</main>
+
+<footer class="student-block">
+  <h2>Assignment details</h2>
+  <dl>
+    <div><dt>Institution</dt><dd>LAGOS STATE UNIVERSITY, OJO</dd></div>
+    <div><dt>Student Name</dt><dd>KERIPE OLUFEMI BENUA</dd></div>
+    <div><dt>Matriculation Number</dt><dd>230591272</dd></div>
+    <div><dt>Course</dt><dd>CSE 437</dd></div>
+    <div><dt>Lecturer</dt><dd>Dr Oloyede</dd></div>
+    <div><dt>Date</dt><dd>DECEMBER 21ST, 2026</dd></div>
+  </dl>
+</footer>
+
+<script type="module" src="js/page-search.js"></script>
+</body>
+</html>

@@ -83,7 +83,7 @@ The utility-based agent does not dominate the goal-based agent: its advantage ap
 | Uniform-Cost Search | yes | Arad → Sibiu → Rimnicu Vilcea → Pitesti → Bucharest | 4 | 418 | 1 | 12 | 14 | 4 |
 | A* Search | yes | Arad → Sibiu → Rimnicu Vilcea → Pitesti → Bucharest | 4 | 418 | 1 | 5 | 11 | 6 |
 
-## 6. Destination search: every start–destination pair
+## 6. Destination search: every start-destination pair
 
 *Cheapest route %* is the share of problems where the algorithm found a route as cheap as the optimum (computed by uniform-cost search).
 
@@ -132,14 +132,14 @@ Campus map, Main Gate → Innovation Hub, A* with the scaled straight-line heuri
 | Hidden blocked paths | Outcome | Distance walked (m) | Moves | Searches | Route walked |
 | --- | --- | --- | --- | --- | --- |
 | nothing blocked | arrived | 705 | 5 | 1 | Main Gate → Admin Block → Library → Computer Lab → Engineering → Innovation Hub |
-| Computer Lab–Engineering | arrived | 830 | 6 | 2 | Main Gate → Admin Block → Library → Computer Lab → Health Centre → Science Block → Innovation Hub |
-| Computer Lab–Engineering and Library–Computer Lab | arrived | 945 | 7 | 3 | Main Gate → Admin Block → Library → Lecture Theatre → Computer Lab → Health Centre → Science Block → Innovation Hub |
+| Computer Lab-Engineering | arrived | 830 | 6 | 2 | Main Gate → Admin Block → Library → Computer Lab → Health Centre → Science Block → Innovation Hub |
+| Computer Lab-Engineering and Library-Computer Lab | arrived | 945 | 7 | 3 | Main Gate → Admin Block → Library → Lecture Theatre → Computer Lab → Health Centre → Science Block → Innovation Hub |
 
 ## 8. Vacuum Q-learning
 
 Greedy policy (ε = 0) on held-out situations before and after training. *Goal planner* is the mean number of actions of the goal-based agent on the same situations.
 
-**Local features** — 1,500 episodes, 209 states, 87,158 Q-updates, 40 held-out situations
+**Local features** - 1,500 episodes, 209 states, 87,158 Q-updates, 40 held-out situations
 
 | Policy | Completion % | Mean actions | Mean energy | Mean reward |
 | --- | --- | --- | --- | --- |
@@ -148,7 +148,7 @@ Greedy policy (ε = 0) on held-out situations before and after training. *Goal p
 
 Goal planner: 26.2 actions.
 
-**Exact state (studio)** — 4,000 episodes, 1,367 states, 107,531 Q-updates, 40 held-out situations
+**Exact state (studio)** - 4,000 episodes, 1,367 states, 107,531 Q-updates, 40 held-out situations
 
 | Policy | Completion % | Mean actions | Mean energy | Mean reward |
 | --- | --- | --- | --- | --- |

@@ -12,7 +12,7 @@ src/aial/
     exceptions.py            Configuration errors
     actions.py               Action enum, moves, positions, direction helper
     percept.py               Percept, CellObservation
-    decision.py              Decision, Candidate, ActionResult — what an agent reports about its step
+    decision.py              Decision, Candidate, ActionResult - what an agent reports about its step
     agent.py                 Agent base class, Goal
   environments/              The worlds the agents live in
     grid.py                  GridLayout: walls, obstacles, carpet, parsing
@@ -43,7 +43,7 @@ src/aial/
     navigation_training.py   Q-learning for routes
     imitation.py             Decision-tree learning from the goal-based agent
   vacuum/
-    simulation.py            VacuumSimulation: the agent–environment loop, step control
+    simulation.py            VacuumSimulation: the agent-environment loop, step control
     comparison.py            Performance measure, and running all five agents on one building
   analytics/
     tables.py                Result tables and CSV
@@ -92,7 +92,7 @@ into `agents` (`learning/encoders.py` refers to `agents.model.WorldModel` only u
 `TYPE_CHECKING`, and `agents/learning_agent.py` imports the encoders), and one from `learning` into
 `vacuum` (`learning/imitation.py` imports `vacuum.simulation` to drive the teacher). The first is
 an annotation-only reference kept out of the runtime import cycle; the second is a deliberate
-choice — the imitation teacher needs the complete simulation loop, and the simulation loop is
+choice - the imitation teacher needs the complete simulation loop, and the simulation loop is
 already a thin, general runner. The layering is therefore *mostly* clean rather than strictly
 enforced, and the imports are the reason: adding a strict dependency check would require moving the
 teacher into the environments layer.

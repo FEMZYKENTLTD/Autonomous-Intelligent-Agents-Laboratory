@@ -28,13 +28,13 @@ def render() -> None:
             pd.DataFrame(CONCEPTS, columns=["Term", "Definition", "Example in AIAL"]),
             hide_index=True,
         )
-        st.markdown("**The perceive–decide–act loop**")
+        st.markdown("**The perceive-decide-act loop**")
         st.graphviz_chart(diagrams.LOOP_DIAGRAM, width="stretch")
         st.markdown("**Vacuum decision flow (shared skeleton)**")
         st.graphviz_chart(diagrams.VACUUM_DECISION_FLOW)
     with environment:
         for task, elements in PEAS.items():
-            st.markdown(f"**PEAS description — {task}**")
+            st.markdown(f"**PEAS description - {task}**")
             st.table(
                 pd.DataFrame(elements.items(), columns=["Element", "Description"]), hide_index=True
             )
@@ -101,9 +101,9 @@ consistent by the triangle inequality.
 
 `{Q_LEARNING['update']}`
 
-- **α** — {Q_LEARNING['alpha']}
-- **γ** — {Q_LEARNING['gamma']}
-- **ε** — {Q_LEARNING['epsilon']}
+- **α** - {Q_LEARNING['alpha']}
+- **γ** - {Q_LEARNING['gamma']}
+- **ε** - {Q_LEARNING['epsilon']}
 
 {Q_LEARNING['convergence']}
 

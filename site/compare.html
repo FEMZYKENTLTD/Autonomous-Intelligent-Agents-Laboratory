@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare Agents - AIAL Practical</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>Compare Agents</h1>
+  <p class="tagline">All five agent architectures on the same building, same seed, same step limit</p>
+  <nav class="site-nav">
+    <a href="index.html">Home</a>
+    <a href="vacuum.html">Vacuum Lab</a>
+    <a href="search.html">Search Lab</a>
+    <a href="compare.html" class="active">Compare Agents</a>
+    <a href="learning.html">Q-Learning</a>
+  </nav>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Comparison configuration</h2>
+    <div class="controls">
+      <div class="field">
+        <label for="scenario">Building</label>
+        <select id="scenario">
+          <option value="classic">Classic two-room</option>
+          <option value="studio" selected>Studio flat (3x3)</option>
+          <option value="apartment">Apartment</option>
+          <option value="office">Office floor</option>
+          <option value="maze">Corridor maze</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sensor">Sensor mode</label>
+        <select id="sensor">
+          <option value="local">Local (current room)</option>
+          <option value="adjacent">Adjacent rooms</option>
+          <option value="full">Full building</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="maxSteps">Step limit</label>
+        <input type="number" id="maxSteps" value="500" min="10" max="2000">
+      </div>
+      <button id="runCompare">Run comparison</button>
+    </div>
+    <p id="compareNote" class="small muted"></p>
+    <progress id="compareProgress" max="1" value="0" hidden></progress>
+  </section>
+
+  <section class="card">
+    <h2>Results</h2>
+    <div id="compareResult"><p class="muted">Press Run comparison to evaluate all five agents.</p></div>
+    <div class="grid-2">
+      <div>
+        <h3>Steps (lower is better)</h3>
+        <div id="stepsBars" class="bars"></div>
+      </div>
+      <div>
+        <h3>Energy (lower is better)</h3>
+        <div id="energyBars" class="bars"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="student-block">
+  <h2>Assignment details</h2>
+  <dl>
+    <div><dt>Institution</dt><dd>LAGOS STATE UNIVERSITY, OJO</dd></div>
+    <div><dt>Student Name</dt><dd>KERIPE OLUFEMI BENUA</dd></div>
+    <div><dt>Matriculation Number</dt><dd>230591272</dd></div>
+    <div><dt>Course</dt><dd>CSE 437</dd></div>
+    <div><dt>Lecturer</dt><dd>Dr Oloyede</dd></div>
+    <div><dt>Date</dt><dd>DECEMBER 21ST, 2026</dd></div>
+  </dl>
+</footer>
+
+<script type="module" src="js/page-compare.js"></script>
+</body>
+</html>
