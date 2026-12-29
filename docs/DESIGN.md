@@ -49,11 +49,11 @@ limit (500 actions by default, so a run is bounded). The measure reports:
 - **Coverage** — the percentage of the floor that was visited;
 - **Wasted sucks** — SUCK actions that removed nothing.
 
-![The vacuum-cleaning decision loop](docs/diagrams/vacuum_flow.png)
+![The vacuum-cleaning decision loop](diagrams/vacuum_flow.png)
 
 ## 2. The five agent architectures
 
-![The perceive–think–act loop shared by all five agents](docs/diagrams/perceive_loop.png)
+![The perceive–think–act loop shared by all five agents](diagrams/perceive_loop.png)
 
 All five agents implement the same interface: a `decide()` method that maps the current percept
 (plus whatever state the agent keeps) to an action, and returns a `Decision` that records what
@@ -234,7 +234,7 @@ can be observed directly.
 The application reports for each run: whether a route was found, its cost, the ratio to the
 optimal cost, the number of nodes expanded, the number generated and the maximum frontier size.
 
-![The search decision loop](docs/diagrams/search_flow.png)
+![The search decision loop](diagrams/search_flow.png)
 
 ## 5. Destination-search agent
 
@@ -256,7 +256,7 @@ With γ = 1 and an absorbing destination the optimal action values are
 `bonus − (cheapest remaining cost)`, so a converged greedy policy follows a cheapest route. The
 result is checked against uniform-cost search on every problem in the benchmark.
 
-![The Q-learning decision loop](docs/diagrams/qlearning_flow.png)
+![The Q-learning decision loop](diagrams/qlearning_flow.png)
 
 ### Supervised imitation
 

@@ -12,7 +12,7 @@ The left sidebar organises the application into three groups:
 
 The Home page summarises the project; every experiment starts there.
 
-![Home page of AIAL](docs/screenshots/home.png)
+![Home page of AIAL](screenshots/home.png)
 
 ## 1. Intelligent Agent Architectures
 
@@ -48,7 +48,7 @@ the hyper-parameters).
 **Controls.** The simulation can be **Started**, **Paused**, resumed, **Stepped** one action, or
 **Run to end**. A slider sets the speed. **Reset** returns the world to its starting state.
 
-![Running the vacuum simulation](docs/screenshots/vacuum_simulation.png)
+![Running the vacuum simulation](screenshots/vacuum_simulation.png)
 
 **Changing the world while the agent works.** The controls *Add dirt*, *Add obstacle*,
 *Remove obstacle* and *Let the agent look again* modify the environment at any point. Adding or
@@ -70,7 +70,7 @@ performance measure next to each one: carpet cleaned, actions used, energy consu
 empty sucks and the percentage of the floor covered. The tab also lists the assumptions behind
 the measure, so the numbers can be read with the right expectations.
 
-![Comparing the agents](docs/screenshots/vacuum_comparison.png)
+![Comparing the agents](screenshots/vacuum_comparison.png)
 
 **Energy and rules.** A short summary of the energy model and the action rules, and of what each
 architecture is allowed to know.
@@ -96,7 +96,7 @@ selector offers the straight-line, Manhattan and textbook heuristics, a zero heu
 uniform-cost search) and a deliberately inadmissible over-estimate, so the effect of an
 inadmissible heuristic can be observed on the cost of the route found.
 
-![Replanning after a blocked path](docs/screenshots/destination_replanning.png)
+![Replanning after a blocked path](screenshots/destination_replanning.png)
 
 **Tabs.**
 
@@ -107,7 +107,7 @@ inadmissible heuristic can be observed on the cost of the route found.
 - **Heuristic check** — the heuristic value of every location against the optimal cost, which is
   how admissibility is demonstrated.
 
-![The search trace](docs/screenshots/destination_search_trace.png)
+![The search trace](screenshots/destination_search_trace.png)
 
 ## 4. Search Algorithm Comparison
 
@@ -115,7 +115,7 @@ Runs BFS, DFS, UCS and A* on the same problem and reports cost, moves, nodes exp
 nodes, frontier size and time for each. The *Timing repetitions* setting repeats each algorithm
 to give a stable measurement of the search overhead.
 
-![Comparing the search algorithms](docs/screenshots/algorithm_comparison.png)
+![Comparing the search algorithms](screenshots/algorithm_comparison.png)
 
 ## 5. Learning Agent Laboratory
 
@@ -132,7 +132,7 @@ Press **Train**. The page shows the reward over training, the held-out completio
 each checkpoint, and the Q-table for a chosen state. Then **Learn the route** shows the policy
 the agent has learned, and the number of actions it now takes.
 
-![Training and inspecting the Q-learning agent](docs/screenshots/learning_q_learning.png)
+![Training and inspecting the Q-learning agent](screenshots/learning_q_learning.png)
 
 **Route learning.** The agent learns which connection to take from each location on a graph,
 without being given a map or a heuristic. Checkpoints are evaluated as it trains.
@@ -153,7 +153,7 @@ reports the proportion of pairs solved, the proportion in which the cheapest rou
 mean and worst cost ratio against the optimal solution, and the mean number of nodes expanded.
 The *Run all-pairs benchmark* button starts it.
 
-![The analytics benchmark](docs/screenshots/analytics.png)
+![The analytics benchmark](screenshots/analytics.png)
 
 ## 7. Educational Resources
 

@@ -21,6 +21,7 @@ import os
 import sys
 from pathlib import Path
 
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,17 +97,6 @@ CHECKS: dict[str, list[str]] = {
         "Q-learning",
         "References",
     ],
-    "documentation": [
-        "Project Documentation",
-        "Download the practical report (DOCX)",
-        "Autonomous Intelligent Agents Laboratory",
-        "Quick start",
-        "Experimental results",
-        "Project structure",
-        "User guide",
-        "Agent and algorithm design",
-        "Testing",
-    ],
     "about": ["About AIAL", "MIT", "CSE 437"],
 }
 
@@ -123,8 +113,33 @@ SELECT_LABELS: dict[str, set[str]] = {
 }
 # The comparison page runs all four algorithms, so it must not offer a single-algorithm choice.
 NO_ALGORITHM_SELECT = {"comparison"}
-# The documentation page displays repository images; a text label would mean one failed to load.
-NO_IMAGE_FALLBACK = {"documentation"}
+def documents() -> list[str]:
+    """The document labels the documentation page offers, in the order it offers them."""
+    found = []
+    for path in [ROOT / "README.md", *sorted((ROOT / "docs").glob("*.md"))]:
+        first = path.read_text(encoding="utf-8").lstrip().splitlines()
+        title = first[0].lstrip("# ").strip() if first else path.stem
+        found.append(f"{title} ({path.relative_to(ROOT)})")
+    return found
+
+
+def pick_select(page, label: str, option: str) -> None:
+    """Choose ``option`` in the selectbox labelled ``label``."""
+    box = page.locator(f'input[aria-label="{label}"]').first
+    for _ in range(5):
+        box.click()
+        page.wait_for_timeout(300)
+        box.press_sequentially(option.split(" (")[0])
+        try:
+            page.get_by_role("option", name=option, exact=True).first.click(timeout=5_000)
+        except PlaywrightTimeoutError:
+            pass  # the list closed before the click: retry
+        page.wait_for_timeout(800)
+        # A selectbox shows its value in an input, which is not part of innerText.
+        if box.input_value() == option:
+            return
+    raise AssertionError(f"could not select {option!r} in the {label!r} selectbox")
+
 
 _SELECTORS = {
     "expander": "[data-testid='stExpander'] summary",
@@ -171,12 +186,29 @@ def verify() -> int:
                 absent = sorted(SELECT_LABELS.get(name, set()) - set(selects))
                 if absent:
                     problems.append(f"missing selectboxes: {absent}")
-                if name in NO_IMAGE_FALLBACK and any("[image:" in text for text in texts):
-                    problems.append("an image fell back to a text label")
 
                 print(f"{'ok  ' if not problems else 'FAIL'}  {name}  ({len(texts[-1])} chars)")
                 for problem in problems:
                     failures.append(f"{name}: {problem}")
+                    print(f"      {problem}")
+
+            # The documentation page shows one document at a time: check each of them, so that a
+            # broken image path in any document is caught rather than only in the default one.
+            browser_obj.open("documentation", height=1100)
+            wait_idle(page)
+            for option in documents():
+                pick_select(page, "Document", option)
+                wait_idle(page, 0.5)
+                text = page.evaluate("() => document.body.innerText")
+                doc_problems = []
+                if "[image:" in text:
+                    doc_problems.append("an image fell back to a text label")
+                if "Download the practical report (DOCX)" not in text:
+                    doc_problems.append("the report download is missing")
+                print(f"{'ok  ' if not doc_problems else 'FAIL'}  documentation / {option}"
+                      f"  ({len(text)} chars)")
+                for problem in doc_problems:
+                    failures.append(f"documentation ({option}): {problem}")
                     print(f"      {problem}")
             browser.close()
     finally:
