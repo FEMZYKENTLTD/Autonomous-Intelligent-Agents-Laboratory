@@ -55,11 +55,17 @@ folder of this repository as the site.
 - `compare.html` - all five agents side by side
 - `learning.html` - train and test an exact-layout or local-feature Q-learning policy
 
-Every page opens with a "What is this?" explanation and a "How to use" checklist. Advanced options
-include battery limits and re-appearing dirt in the vacuum lab, an agent-knowledge map, algorithm
-and heuristic comparison in the search lab, agent selection and CSV export in the comparison, and a
+Every page opens with a "What is this?" explanation and a "How to use" checklist, and every input
+has a short explanation under it (for example Rows, Columns and Seed). Advanced options include
+battery limits and re-appearing dirt in the vacuum lab, an agent-knowledge map, algorithm and
+heuristic comparison in the search lab, agent selection and CSV export in the comparison, and a
 Q-table inspector plus unseen-building evaluation in the learning lab. Runs can be exported as JSON
 or CSV.
+
+For real-world use, each lab has one-click example setups (office cleaning, a Romania route, a
+campus comparison, policy transfer). The Vacuum Lab also imports your own floor plan as JSON, and
+the Search Lab imports your own location map as JSON; both pages link a downloadable example file
+showing the format. Numeric inputs are validated against their documented ranges.
 
 To try it locally, serve the folder with any static file server, for example:
 
