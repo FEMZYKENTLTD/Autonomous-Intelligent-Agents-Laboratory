@@ -44,9 +44,10 @@ needed.
 
 ## Web app (GitHub Pages)
 
-The `site/` folder is a self-contained client-side web app with the same agents, environments,
-search algorithms and Q-learning, ported to JavaScript. It computes entirely in the browser: no
-server, database or account is needed. The published site is served by GitHub Pages.
+The web app lives in `docs/` and is a self-contained client-side application with the same
+agents, environments, search algorithms and Q-learning, ported to JavaScript. It computes entirely
+in the browser: no server, database or account is needed. GitHub Pages publishes the `docs/`
+folder of this repository as the site.
 
 - `index.html` - overview, lab links and assignment details
 - `vacuum.html` - step or run any of the five agents on a building
@@ -57,7 +58,7 @@ server, database or account is needed. The published site is served by GitHub Pa
 To try it locally, serve the folder with any static file server, for example:
 
 ```bash
-python -m http.server 8000 --directory site
+python -m http.server 8000 --directory docs
 ```
 
 The JavaScript random generator reproduces CPython's `random.Random` exactly (including SHA-512

@@ -58,6 +58,8 @@ function trainNow() {
   trainingScenario = exact ? preset($("building").value) : null;
   $("trainProgress").hidden = false;
   $("trainProgress").value = 0;
+  $("policyResult").innerHTML = '<p class="muted">Training in progress...</p>';
+  $("evalWrap").innerHTML = "";
   $("trainNote").textContent = "Training. Large runs can pause the page for a few seconds.";
   setTimeout(() => {
     try {
