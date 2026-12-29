@@ -1,0 +1,8 @@
+# AIAL runtime dependencies (Python 3.11+).
+# Lower bounds are verified by the test-suite; upper bounds guard against breaking major releases.
+streamlit>=1.56,<2
+plotly>=5.24,<8
+numpy>=2.0,<3
+pandas>=2.2.2,<4
+networkx>=3.2,<4
+scikit-learn>=1.5,<2

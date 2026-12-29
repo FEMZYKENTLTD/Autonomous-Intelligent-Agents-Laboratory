@@ -1,0 +1,38 @@
+digraph architecture {
+  graph [rankdir=TB, bgcolor="white", nodesep=0.3, ranksep=0.45, compound=true,
+         fontname="Helvetica", fontsize=12];
+  node [shape=box, style="rounded,filled", fillcolor="#EEF0FB", color="#3D4DB7",
+        fontname="Helvetica", fontsize=11, margin="0.16,0.09"];
+  edge [color="#546E7A", penwidth=1.2];
+
+  subgraph cluster_ui {
+    label="Presentation";
+    style="rounded"; color="#B0BEC5";
+    ui [label="app.py and aial.interface\n10 Streamlit pages, Plotly figures"];
+    content [label="aial.content\ntheory, diagrams, references"];
+  }
+  subgraph cluster_experiments {
+    label="Experiments";
+    style="rounded"; color="#B0BEC5";
+    vacuum [label="aial.vacuum\nsimulation, metrics, comparison"];
+    navigation [label="aial.navigation\ndestination agent, comparison"];
+    analytics [label="aial.analytics\nbenchmarks, tables"];
+  }
+  subgraph cluster_intelligence {
+    label="Intelligence";
+    style="rounded"; color="#B0BEC5";
+    agents [label="aial.agents\nfive architectures"];
+    learning [label="aial.learning\nQ-learning, imitation"];
+    algorithms [label="aial.algorithms\nBFS, DFS, UCS, A*"];
+  }
+  subgraph cluster_world {
+    label="World and foundations";
+    style="rounded"; color="#B0BEC5";
+    environments [label="aial.environments\ngrid building, vacuum world,\nlocation graphs, scenarios"];
+    core [label="aial.core\nPercept, Action, Decision, Agent"];
+  }
+
+  ui -> navigation [ltail=cluster_ui, lhead=cluster_experiments];
+  navigation -> learning [ltail=cluster_experiments, lhead=cluster_intelligence];
+  learning -> environments [ltail=cluster_intelligence, lhead=cluster_world];
+}

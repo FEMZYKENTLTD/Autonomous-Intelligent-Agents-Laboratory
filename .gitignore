@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Test and coverage artefacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Streamlit local secrets (never commit)
+.streamlit/secrets.toml
+
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.key
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Release archive (built by scripts/package_zip.py)
+/AIAL.zip
+
+# Node tooling used only to render diagrams
+node_modules/
