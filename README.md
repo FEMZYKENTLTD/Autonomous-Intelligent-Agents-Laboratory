@@ -55,6 +55,12 @@ folder of this repository as the site.
 - `compare.html` - all five agents side by side
 - `learning.html` - train and test an exact-layout or local-feature Q-learning policy
 
+Every page opens with a "What is this?" explanation and a "How to use" checklist. Advanced options
+include battery limits and re-appearing dirt in the vacuum lab, an agent-knowledge map, algorithm
+and heuristic comparison in the search lab, agent selection and CSV export in the comparison, and a
+Q-table inspector plus unseen-building evaluation in the learning lab. Runs can be exported as JSON
+or CSV.
+
 To try it locally, serve the folder with any static file server, for example:
 
 ```bash

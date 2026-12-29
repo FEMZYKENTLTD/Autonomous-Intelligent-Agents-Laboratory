@@ -9,7 +9,7 @@
 <body>
 <header class="site-header">
   <h1>Compare Agents</h1>
-  <p class="tagline">All five agent architectures on the same building, same seed, same step limit</p>
+  <p class="tagline">The agent architectures side by side on the same building, same seed, same step limit</p>
   <nav class="site-nav">
     <a href="index.html">Home</a>
     <a href="vacuum.html">Vacuum Lab</a>
@@ -20,6 +20,29 @@
 </header>
 
 <main>
+  <section class="card page-intro">
+    <h2>What is this?</h2>
+    <p>
+      This page runs the same five agent architectures on an identical building so their performance
+      can be compared fairly. Every agent gets the same dirt layout, sensor mode and step limit; the
+      learning agent trains a small policy on that building first. The table reports steps, energy,
+      bumps, coverage and whether the building was fully cleaned, and the charts make the trade-off
+      between the architectures visible.
+    </p>
+    <details class="guide">
+      <summary>How to use this lab</summary>
+      <div class="guide-body">
+        <ol>
+          <li>Choose a <strong>building</strong> (a preset, or a random building with your own size and seed) and a <strong>sensor mode</strong>.</li>
+          <li>Optionally set a <strong>battery limit</strong> to see how architectures cope with limited energy.</li>
+          <li>Tick the <strong>agents</strong> you want to include; all five are selected by default.</li>
+          <li>Press <strong>Run comparison</strong>. The best step count and the best energy use are highlighted.</li>
+          <li>Use the bar charts to compare steps and energy, and press <strong>Export CSV</strong> to analyse the results in a spreadsheet.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
   <section class="card">
     <h2>Comparison configuration</h2>
     <div class="controls">
@@ -31,7 +54,20 @@
           <option value="apartment">Apartment</option>
           <option value="office">Office floor</option>
           <option value="maze">Corridor maze</option>
+          <option value="random">Random building</option>
         </select>
+      </div>
+      <div class="field" id="randomRows" hidden>
+        <label for="rows">Rows</label>
+        <input type="number" id="rows" value="4" min="2" max="8">
+      </div>
+      <div class="field" id="randomCols" hidden>
+        <label for="cols">Columns</label>
+        <input type="number" id="cols" value="4" min="2" max="8">
+      </div>
+      <div class="field" id="randomSeed" hidden>
+        <label for="seed">Seed</label>
+        <input type="number" id="seed" value="7">
       </div>
       <div class="field">
         <label for="sensor">Sensor mode</label>
@@ -42,18 +78,24 @@
         </select>
       </div>
       <div class="field">
+        <label for="battery">Battery limit (blank = unlimited)</label>
+        <input type="number" id="battery" min="1" max="100000" placeholder="None">
+      </div>
+      <div class="field">
         <label for="maxSteps">Step limit</label>
         <input type="number" id="maxSteps" value="500" min="10" max="2000">
       </div>
       <button id="runCompare">Run comparison</button>
+      <button id="exportCsv" class="secondary">Export CSV</button>
     </div>
+    <div class="check-row" id="agentChecks"></div>
     <p id="compareNote" class="small muted"></p>
     <progress id="compareProgress" max="1" value="0" hidden></progress>
   </section>
 
   <section class="card">
     <h2>Results</h2>
-    <div id="compareResult"><p class="muted">Press Run comparison to evaluate all five agents.</p></div>
+    <div id="compareResult"><p class="muted">Press Run comparison to evaluate the selected agents.</p></div>
     <div class="grid-2">
       <div>
         <h3>Steps (lower is better)</h3>

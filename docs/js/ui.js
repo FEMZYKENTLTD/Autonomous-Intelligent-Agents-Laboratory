@@ -105,6 +105,7 @@ export function renderVacuumGrid(container, scenario, env = null) {
 export function drawGraph(canvas, graph, options = {}) {
   const {
     path = [], explored = [], start = null, goal = null, current = null, hiddenEdges = [],
+    showCosts = false,
   } = options;
   const dpr = window.devicePixelRatio || 1;
   const width = canvas.clientWidth || 720;
@@ -164,6 +165,19 @@ export function drawGraph(canvas, graph, options = {}) {
       ctx.setLineDash([]);
     }
     ctx.stroke();
+    if (showCosts) {
+      const mx = (x1 + x2) / 2;
+      const my = (y1 + y2) / 2;
+      const label = String(graph.edgeCost(u, v));
+      ctx.font = "10px 'Segoe UI', Arial, sans-serif";
+      const w = ctx.measureText(label).width + 6;
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      ctx.fillRect(mx - w / 2, my - 7, w, 14);
+      ctx.fillStyle = "#1f3a5f";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, mx, my);
+    }
   }
   ctx.setLineDash([]);
 
@@ -216,5 +230,63 @@ export function renderBars(container, rows, { valueKey = "value", color = "" } =
     val.textContent = fmt(row[valueKey]);
     line.append(name, track, val);
     container.appendChild(line);
+  }
+}
+
+/** Trigger a browser download of a text file (logs, CSV exports). */
+export function downloadText(filename, text, mime = "text/plain") {
+  const blob = new Blob([text], { type: `${mime};charset=utf-8` });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/** Render what the agent believes it knows, instead of the ground truth. */
+export function renderBeliefGrid(container, scenario, model, position = null) {
+  const layout = scenario.layout;
+  container.innerHTML = "";
+  container.style.gridTemplateColumns = `repeat(${layout.cols}, 58px)`;
+  for (let r = 0; r < layout.rows; r++) {
+    for (let c = 0; c < layout.cols; c++) {
+      const cell = [r, c];
+      const key = `${r},${c}`;
+      const div = document.createElement("div");
+      div.className = "vac-cell";
+      const known = model.cells.get(key);
+      if (!known) {
+        div.classList.add("unknown");
+      } else if (model.confirmedClean(cell)) {
+        div.classList.add("belief-clean");
+      } else if (known.dirt_level > 0) {
+        div.classList.add("belief-dirty");
+      } else {
+        div.classList.add("unknown");
+      }
+      if (known && known.explored) div.classList.add("belief-explored");
+      if (known) {
+        const name = document.createElement("span");
+        name.className = "room-name";
+        name.textContent = layout.label(cell);
+        div.appendChild(name);
+        const mark = document.createElement("span");
+        mark.className = "dirt";
+        if (known.dirt_level > 0) mark.textContent = `Dirt ${known.dirt_level}`;
+        else if (model.confirmedClean(cell)) mark.textContent = "Clean";
+        else mark.textContent = "?";
+        div.appendChild(mark);
+      }
+      if (position && position[0] === r && position[1] === c) {
+        const dot = document.createElement("span");
+        dot.className = "agent-dot";
+        dot.textContent = "A";
+        div.appendChild(dot);
+      }
+      container.appendChild(div);
+    }
   }
 }

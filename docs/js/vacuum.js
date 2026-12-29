@@ -811,7 +811,7 @@ export class VacuumSimulation {
   }
 
   actionLog() {
-    const label = this.env.layout.label;
+    const label = (cell) => this.env.layout.label(cell);
     return this.records.map((r) => ({
       step: r.index,
       room: label(r.result.position_before),

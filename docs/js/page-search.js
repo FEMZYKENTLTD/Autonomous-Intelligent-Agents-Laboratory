@@ -4,7 +4,7 @@ import {
   MAPS, DEFAULT_ENDPOINTS, ALGORITHMS, ALGORITHM_TITLES, HEURISTIC_TITLES,
   runSearch, makeHeuristic, defaultHeuristic, DestinationSearchAgent,
 } from "./search.js";
-import { drawGraph, escapeHtml, fmt } from "./ui.js";
+import { drawGraph, escapeHtml, fmt, renderBars } from "./ui.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -82,6 +82,7 @@ function runSearchNow() {
     explored: result.expanded,
     start,
     goal,
+    showCosts: true,
   });
 
   const rows = result.trace.slice(0, 80).map((t) => {
@@ -171,8 +172,63 @@ function renderNav() {
     goal: navAgent.goal,
     current: navAgent.location,
     hiddenEdges: blocks,
+    showCosts: true,
   });
 }
+
+/** Run every algorithm and every usable A* heuristic on the current endpoints. */
+function compareAlgorithms() {
+  const graph = MAPS[mapSelect.value]();
+  const start = startSelect.value;
+  const goal = goalSelect.value;
+  const rows = [];
+  const add = (label, algorithm, heuristicName) => {
+    try {
+      const heuristic = algorithm === "astar" ? makeHeuristic(heuristicName, graph, goal) : null;
+      const result = runSearch(algorithm, graph, start, goal, heuristic);
+      rows.push({
+        label,
+        found: result.found,
+        cost: result.cost,
+        moves: result.path.length - 1,
+        expanded: result.expanded.length,
+        generated: result.generated,
+      });
+    } catch {
+      rows.push({ label, found: null, cost: null, moves: null, expanded: null, generated: null, skipped: true });
+    }
+  };
+  for (const algorithm of ALGORITHMS) {
+    add(
+      algorithm === "astar" ? `A* (${currentHeuristicName()})` : ALGORITHM_TITLES[algorithm],
+      algorithm,
+      currentHeuristicName()
+    );
+  }
+  for (const name of Object.keys(HEURISTIC_TITLES)) {
+    if (name !== currentHeuristicName()) add(`A* (${name})`, "astar", name);
+  }
+  $("comparisonResult").innerHTML =
+    `<table class="data"><tr><th>Method</th><th>Route</th><th class="num">Cost</th>` +
+    `<th class="num">Moves</th><th class="num">Expanded</th><th class="num">Generated</th></tr>` +
+    rows
+      .map((r) =>
+        r.skipped
+          ? `<tr><td>${escapeHtml(r.label)}</td><td colspan="5" class="muted">not applicable to this map</td></tr>`
+          : `<tr><td>${escapeHtml(r.label)}</td>` +
+            `<td>${r.found ? '<span class="badge good">found</span>' : '<span class="badge bad">no route</span>'}</td>` +
+            `<td class="num">${fmt(r.cost)}</td><td class="num">${r.moves}</td>` +
+            `<td class="num">${r.expanded}</td><td class="num">${r.generated}</td></tr>`
+      )
+      .join("") +
+    `</table>`;
+  renderBars(
+    $("comparisonBars"),
+    rows.filter((r) => !r.skipped).map((r) => ({ name: r.label, value: r.expanded }))
+  );
+}
+
+$("compareAlgorithms").addEventListener("click", compareAlgorithms);
 
 mapSelect.addEventListener("change", () => {
   setupEndpoints();

@@ -20,6 +20,35 @@
 </header>
 
 <main>
+  <section class="card page-intro">
+    <h2>What is this?</h2>
+    <p>
+      A map is a weighted graph: locations are nodes and connections are edges with a cost.
+      A <strong>search algorithm</strong> explores the graph to find a route from a start location to a
+      destination. The algorithms differ in what they optimize: breadth-first search minimizes the
+      number of moves, depth-first search dives deep quickly, uniform-cost search minimizes total
+      cost, and A* minimizes cost while using a <strong>heuristic</strong> (an estimate of the
+      remaining distance) to expand fewer nodes.
+    </p>
+    <p class="muted">
+      Edge numbers on the map are connection costs. Grey nodes were explored, the teal line is the
+      route found, green is the start and red is the destination.
+    </p>
+    <details class="guide">
+      <summary>How to use this lab</summary>
+      <div class="guide-body">
+        <ol>
+          <li>Choose a <strong>map</strong>: the Romania road map, a university campus or a small teaching graph.</li>
+          <li>Choose an <strong>algorithm</strong> and, for A*, a <strong>heuristic</strong>. The textbook table only works for Bucharest on the Romania map.</li>
+          <li>Pick the <strong>start</strong> and <strong>destination</strong>, then press <strong>Run search</strong>.</li>
+          <li>Read the result, the route on the map and the step-by-step <strong>search trace</strong> (nodes expanded, frontier and scores).</li>
+          <li>Press <strong>Compare all methods</strong> to run every algorithm and every A* heuristic on the same endpoints and compare cost against search effort.</li>
+          <li>In the navigation section, tick connections to <strong>hide</strong> from the agent's map, build the agent, then Step or Run. The agent only discovers a block when it stands next to it and replans.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
   <section class="card">
     <h2>Search configuration</h2>
     <div class="controls">
@@ -66,6 +95,19 @@
     </div>
     <h3>Search trace</h3>
     <div id="traceWrap"></div>
+  </section>
+
+  <section class="card">
+    <h2>Compare algorithms and heuristics</h2>
+    <p class="small">
+      Runs BFS, DFS, UCS and A* on the same start and destination, then A* with each usable
+      heuristic. Compare the total cost (route quality) with the number of expanded nodes (search
+      effort): an admissible heuristic keeps A* optimal while expanding fewer nodes.
+    </p>
+    <button id="compareAlgorithms" class="secondary">Compare all methods</button>
+    <div id="comparisonResult"><p class="muted">Press Compare all methods to run the comparison.</p></div>
+    <h3>Nodes expanded (lower is less effort)</h3>
+    <div id="comparisonBars" class="bars"></div>
   </section>
 
   <section class="card">

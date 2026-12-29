@@ -6,7 +6,7 @@ import {
 import { VacuumSimulation } from "./vacuum.js";
 import { trainExactPolicy, trainLocalPolicy, TRAINING_CONFIG } from "./qlearning.js";
 import {
-  AGENT_KINDS, escapeHtml, fmt, makeAgent, renderVacuumGrid,
+  AGENT_KINDS, downloadText, escapeHtml, fmt, makeAgent, renderBeliefGrid, renderVacuumGrid,
 } from "./ui.js";
 
 const $ = (id) => document.getElementById(id);
@@ -53,7 +53,19 @@ function buildScenario() {
       battery: base.battery,
     });
   }
-  return scenario;
+  // Advanced run settings: a battery limit and dirt that re-appears over time.
+  const battery = $("battery").value ? Number($("battery").value) : null;
+  return new VacuumScenario({
+    name: scenario.name,
+    description: scenario.description,
+    layout: scenario.layout,
+    start: scenario.start,
+    dirt: Object.fromEntries(scenario.dirt),
+    sensor: scenario.sensor,
+    dirtSpawnRate: Number($("spawnRate").value),
+    seed: scenario.seed,
+    battery,
+  });
 }
 
 /** A small policy so the learning agent can run in the lab without a wait. */
@@ -81,6 +93,8 @@ function resetRun() {
     notes.push(`Policy: ${policy.table.size} states, ${policy.table.updates} Q-updates.`);
   }
   if (kind === "utility_based") notes.push(`Utility profile: ${weightsSelect.value}.`);
+  if (currentScenario.battery != null) notes.push(`Battery limit: ${currentScenario.battery} energy units.`);
+  if (currentScenario.dirtSpawnRate > 0) notes.push(`Dirt re-appearance rate: ${currentScenario.dirtSpawnRate}.`);
   notes.push(`Sensor mode: ${sensorSelect.value}. Agent: ${AGENT_KINDS.find(([k]) => k === kind)[1]}.`);
   $("configNote").textContent = notes.join(" ");
   const agent = makeAgent(kind, {
@@ -92,6 +106,7 @@ function resetRun() {
   sim = new VacuumSimulation(currentScenario, agent, Number(maxStepsInput.value));
   $("runTitle").textContent = `${currentScenario.name} - ${sim.agent.name}`;
   render();
+  renderBelief();
 }
 
 function tile(label, value) {
@@ -140,6 +155,8 @@ function render() {
     $("decision").innerHTML = "";
   }
 
+  renderBelief();
+
   const finish = sim.finishReason
     ? `<p><span class="badge ${sim.finishReason.includes("stopped") ? "warn" : "info"}">${escapeHtml(sim.finishReason)}</span></p>`
     : "";
@@ -158,6 +175,41 @@ function render() {
       : '<p class="muted">No actions yet.</p>');
 }
 
+function renderBelief() {
+  const show = $("showBelief").checked;
+  $("beliefCard").hidden = !show;
+  if (!show || !sim) return;
+  const model = sim.agent.model;
+  if (!model) {
+    $("beliefGrid").innerHTML = "";
+    $("beliefNote").textContent =
+      "The simple reflex agent keeps no map: it only reacts to the current percept.";
+    return;
+  }
+  renderBeliefGrid($("beliefGrid"), currentScenario, model, sim.env.position);
+  const explored = [...model.cells.values()].filter((c) => c.explored).length;
+  $("beliefNote").textContent =
+    `${model.cells.size} rooms discovered so far; ${explored} fully explored. ` +
+    "Unknown dirt is shown as '?', because the agent has not confirmed it.";
+}
+
+$("exportLog").addEventListener("click", () => {
+  if (!sim) return;
+  const payload = {
+    scenario: currentScenario.name,
+    agent: sim.agent.name,
+    sensor: currentScenario.sensor,
+    battery: currentScenario.battery,
+    dirt_spawn_rate: currentScenario.dirtSpawnRate,
+    finish_reason: sim.finishReason,
+    metrics: sim.metrics(),
+    actions: sim.actionLog(),
+  };
+  downloadText(`aial-${agentSelect.value}-log.json`, JSON.stringify(payload, null, 2), "application/json");
+});
+
+$("showBelief").addEventListener("change", renderBelief);
+
 scenarioSelect.addEventListener("change", () => {
   randomFieldsVisible();
   resetRun();
@@ -168,7 +220,7 @@ agentSelect.addEventListener("change", () => {
   resetRun();
 });
 weightsSelect.addEventListener("change", resetRun);
-for (const id of ["rows", "cols", "seed", "maxSteps"]) {
+for (const id of ["rows", "cols", "seed", "maxSteps", "battery", "spawnRate"]) {
   $(id).addEventListener("change", resetRun);
 }
 

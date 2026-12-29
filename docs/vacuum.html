@@ -20,6 +20,36 @@
 </header>
 
 <main>
+  <section class="card page-intro">
+    <h2>What is this?</h2>
+    <p>
+      A vacuum-cleaner agent sits in a grid of rooms and must remove all the dirt. At every step it
+      receives a <strong>percept</strong> (what its sensors report), chooses an <strong>action</strong>
+      (SUCK, UP, RIGHT, DOWN, LEFT or STOP) using one of five architectures, and the environment
+      applies that action and charges energy. Hard floors cost 1 energy unit per move, carpets cost 2,
+      SUCK costs 2 and bumping into a wall costs 1.
+    </p>
+    <p class="muted">
+      The five architectures range from a reflex agent with no memory to a Q-learning agent whose
+      actions are learned from reward. The grid on the left is the ground truth; the decision panel
+      shows the rule the agent used and why.
+    </p>
+    <details class="guide">
+      <summary>How to use this lab</summary>
+      <div class="guide-body">
+        <ol>
+          <li>Pick a <strong>building</strong>: a preset floor plan, or a reproducible random building with your own rows, columns and seed.</li>
+          <li>Pick a <strong>sensor mode</strong>: local (current room only), adjacent (neighbouring rooms too) or full (the whole building).</li>
+          <li>Pick an <strong>agent</strong>. The learning agent trains a small Q-learning policy for the chosen building before it runs.</li>
+          <li>For a harder run, set a <strong>battery limit</strong> (the run ends when energy runs out) or a <strong>dirt re-appearance rate</strong> (new dirt appears over time).</li>
+          <li>Press <strong>Step</strong> to advance one action at a time, or <strong>Run</strong> to finish. <strong>Reset</strong> starts over with the same settings.</li>
+          <li>Tick <strong>Show the agent's own map</strong> to compare the ground truth with what the agent actually knows.</li>
+          <li>Press <strong>Export log</strong> to download the full run as JSON, including every percept, decision and metric.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
   <section class="card">
     <h2>Run configuration</h2>
     <div class="controls">
@@ -73,12 +103,24 @@
         </select>
       </div>
       <div class="field">
+        <label for="battery">Battery limit (blank = unlimited)</label>
+        <input type="number" id="battery" min="1" max="100000" placeholder="None">
+      </div>
+      <div class="field">
+        <label for="spawnRate">Dirt re-appearance rate</label>
+        <input type="number" id="spawnRate" value="0" min="0" max="1" step="0.05">
+      </div>
+      <div class="field">
         <label for="maxSteps">Step limit</label>
         <input type="number" id="maxSteps" value="500" min="10" max="2000">
       </div>
       <button id="reset" class="secondary">Reset</button>
       <button id="step" class="secondary">Step</button>
       <button id="run">Run</button>
+      <button id="exportLog" class="secondary">Export log</button>
+    </div>
+    <div class="check-row">
+      <label><input type="checkbox" id="showBelief"> Show the agent's own map</label>
     </div>
     <p id="configNote" class="small muted"></p>
   </section>
@@ -87,6 +129,7 @@
     <h2 id="runTitle">Building</h2>
     <div class="grid-2">
       <div>
+        <h3>Ground truth</h3>
         <div id="grid" class="vac-grid"></div>
         <div class="legend">
           <span class="lg-agent">Agent</span>
@@ -103,6 +146,17 @@
         <div id="decision" class="small"></div>
       </div>
     </div>
+  </section>
+
+  <section class="card" id="beliefCard" hidden>
+    <h2>The agent's own map</h2>
+    <p class="small">
+      This is what the agent has learned from its percepts, not the ground truth. Green rooms are
+      confirmed clean, yellow rooms are known dirty, hatched rooms are unknown or unchecked, and a
+      blue outline marks rooms whose exits have been explored.
+    </p>
+    <div id="beliefGrid" class="vac-grid"></div>
+    <p id="beliefNote" class="small muted"></p>
   </section>
 
   <section class="card">

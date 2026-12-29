@@ -20,6 +20,37 @@
 </header>
 
 <main>
+  <section class="card page-intro">
+    <h2>What is this?</h2>
+    <p>
+      Q-learning is a way for an agent to <strong>learn which actions are good</strong> from reward,
+      instead of being given hand-written rules. During training the agent plays many cleaning
+      episodes with some random exploration. After each action it receives a reward (for example
+      +10 for removing dirt, -5 for bumping into a wall) and updates a table of
+      <strong>Q-values</strong>: the expected long-run reward of taking an action in a state.
+      A state describes the situation, such as which rooms are confirmed clean and whether the
+      current room is dirty.
+    </p>
+    <p class="muted">
+      Two state representations are available. <strong>Exact layout</strong> remembers every room of
+      one building (powerful, but does not transfer). <strong>Local features</strong> only look at the
+      current room and its neighbours (small, and it transfers to new buildings).
+    </p>
+    <details class="guide">
+      <summary>How to use this lab</summary>
+      <div class="guide-body">
+        <ol>
+          <li>Choose a <strong>state representation</strong>: exact layout (pick one small building) or local features (pick a sensor mode).</li>
+          <li>Set the <strong>training length</strong>: episodes, max steps per episode, dirt probability, seed and how often to evaluate.</li>
+          <li>Press <strong>Train policy</strong>. Evaluation runs before training and after every checkpoint, so you can watch performance improve.</li>
+          <li>Read the <strong>reward model</strong>, the before/after table, the learning curves and the <strong>Q-table inspector</strong> to see what was learned.</li>
+          <li>For a local policy, press <strong>Evaluate on unseen buildings</strong> to test whether it generalizes to buildings it never trained on.</li>
+          <li>Press <strong>Run learned policy</strong> to watch the greedy learned policy clean a building step by step.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
   <section class="card">
     <h2>Training configuration</h2>
     <div class="controls">
@@ -69,11 +100,39 @@
   </section>
 
   <section class="card">
+    <h2>What the agent is rewarded for</h2>
+    <p class="small">These fixed rewards drive learning. They are the critic of the learning agent.</p>
+    <div id="rewardModel"></div>
+  </section>
+
+  <section class="card">
     <h2>Trained policy</h2>
     <div id="policyResult"><p class="muted">Press Train policy to learn a Q-table.</p></div>
-    <h3>Evaluation over training</h3>
+    <h3>Completion rate over training</h3>
     <canvas id="evalCanvas" class="graph"></canvas>
+    <h3>Mean reward over training</h3>
+    <canvas id="rewardCanvas" class="graph"></canvas>
     <div id="evalWrap"></div>
+  </section>
+
+  <section class="card">
+    <h2>Q-table inspector</h2>
+    <p class="small">
+      The most-visited states and their learned Q-values for each action. Higher values mean the
+      action is expected to lead to more reward in that state.
+    </p>
+    <div id="qTableWrap"><p class="muted">Train a policy to inspect its Q-table.</p></div>
+  </section>
+
+  <section class="card">
+    <h2>Generalization to unseen buildings</h2>
+    <p class="small">
+      Runs the greedy learned policy on eight random buildings that were never used in training.
+      This only makes sense for the local-feature representation, because exact states are tied to
+      one building.
+    </p>
+    <button id="evalUnseen" class="secondary">Evaluate on unseen buildings</button>
+    <div id="unseenResult"><p class="muted">Train a local policy first.</p></div>
   </section>
 
   <section class="card">

@@ -20,7 +20,7 @@
 </header>
 
 <main>
-  <section class="card">
+  <section class="card page-intro">
     <h2>About this practical</h2>
     <p class="lead">
       This site is a working implementation of the AIAL practical project, not a static write-up.
@@ -29,45 +29,64 @@
       reproduce CPython exactly, so seeded runs match the reference results in
       <code>docs/RESULTS.md</code>.
     </p>
-    <div class="grid-2">
-      <div>
-        <h3>Exercise 1: vacuum-cleaner agent</h3>
-        <ul class="tight">
-          <li>Five agent architectures: simple reflex, model-based reflex, goal-based, utility-based and a Q-learning agent.</li>
-          <li>Five buildings plus reproducible random buildings, three sensor modes and an energy model.</li>
-          <li>Step through any run and inspect the percept, the decision rule and the action log.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Exercise 2: destination-search agent</h3>
-        <ul class="tight">
-          <li>Breadth-first, depth-first, uniform-cost and A* search on weighted location graphs.</li>
-          <li>Romania road map, university campus and a small teaching graph.</li>
-          <li>A navigating agent that discovers hidden blocked connections and replans.</li>
-        </ul>
-      </div>
-    </div>
+    <p>
+      Use the guide below to find the page you need. Every lab page also starts with a
+      <strong>What is this?</strong> explanation and a <strong>How to use</strong> checklist.
+    </p>
   </section>
 
   <section class="card">
-    <h2>Open a lab</h2>
+    <h2>Guide to the labs</h2>
     <table class="data">
-      <tr><th>Page</th><th>What you can do</th></tr>
+      <tr><th>Page</th><th>What it is</th><th>How to use it</th></tr>
       <tr>
         <td><a href="vacuum.html">Vacuum Lab</a></td>
-        <td>Pick a building, sensor mode and agent, then step or run a cleaning simulation and watch the grid, percept and decision change.</td>
+        <td>
+          Exercise 1: watch one of the five agent architectures clean a grid building, one action at
+          a time. You see the ground truth, the agent's sensors, its decision rule and its own map.
+        </td>
+        <td>
+          Pick a building, sensor mode and agent, optionally add a battery limit or re-appearing
+          dirt, then press Step or Run. Tick the agent's map to compare its knowledge with reality,
+          and export the run log as JSON.
+        </td>
       </tr>
       <tr>
         <td><a href="search.html">Search Lab</a></td>
-        <td>Run BFS, DFS, UCS and A* between two locations, inspect the search trace, and navigate with hidden road blocks.</td>
+        <td>
+          Exercise 2: find a route across a weighted map with BFS, DFS, UCS or A*. You see the route,
+          the explored nodes and the full search trace, plus a destination agent that replans when
+          it discovers hidden blocked connections.
+        </td>
+        <td>
+          Choose a map, algorithm, heuristic, start and destination, then Run search. Use Compare all
+          methods to pit every algorithm and heuristic against each other, and tick edges to hide in
+          the navigation section.
+        </td>
       </tr>
       <tr>
         <td><a href="compare.html">Compare Agents</a></td>
-        <td>Run all five agents on the same building and compare steps, energy, bumps and coverage.</td>
+        <td>
+          All five architectures on an identical building, so their steps, energy, bumps and coverage
+          can be compared fairly. The best step count and least energy use are highlighted.
+        </td>
+        <td>
+          Choose a building (preset or random), sensor mode and optional battery limit, tick the
+          agents to include, then Run comparison. Export the results as CSV for a spreadsheet.
+        </td>
       </tr>
       <tr>
         <td><a href="learning.html">Q-Learning</a></td>
-        <td>Train an exact-layout or local-feature policy, watch evaluation improve, and test the learned policy.</td>
+        <td>
+          Train a cleaning policy from reward instead of hand-written rules. Choose an exact-layout
+          state (one building) or local features (transfers to new buildings), then watch evaluation
+          improve and inspect the learned Q-values.
+        </td>
+        <td>
+          Configure episodes, dirt probability and seed, then Train policy. Read the reward model,
+          learning curves and Q-table inspector, test transfer on unseen buildings with a local
+          policy, and Run learned policy to watch it clean.
+        </td>
       </tr>
     </table>
   </section>
