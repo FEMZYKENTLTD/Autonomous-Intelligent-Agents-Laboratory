@@ -1,0 +1,14 @@
+name: Actions availability check
+
+on:
+  push:
+    branches:
+      - "arena/d4417942-autonomous-intelligent-agents"
+    paths:
+      - ".github/workflows/actions-check.yml"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Actions runner available"
