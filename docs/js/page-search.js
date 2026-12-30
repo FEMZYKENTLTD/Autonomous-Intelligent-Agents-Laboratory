@@ -4,7 +4,9 @@ import {
   MAPS, DEFAULT_ENDPOINTS, ALGORITHMS, ALGORITHM_TITLES, HEURISTIC_TITLES, LocationGraph,
   runSearch, makeHeuristic, defaultHeuristic, DestinationSearchAgent,
 } from "./search.js";
-import { downloadText, drawGraph, escapeHtml, fmt, renderBars } from "./ui.js";
+import { downloadText, drawGraph, escapeHtml, fmt, renderBars, validateNumbers } from "./ui.js";
+import { ENVIRONMENT_TITLES, addPickedLocation, generateEnvironmentMap } from "./environment-map.js";
+import { setupGooglePicker } from "./location-picker.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -13,9 +15,12 @@ const algorithmSelect = $("algorithm");
 const heuristicSelect = $("heuristic");
 const startSelect = $("start");
 const goalSelect = $("goal");
+const environmentSelect = $("environment");
+const locationCountInput = $("locationCount");
+const mapSeedInput = $("mapSeed");
 
 let navAgent = null;
-let customGraph = null; // imported map, when present
+let customGraph = null; // imported or automatically generated map, when present
 let customNodeOrder = []; // node order from the imported file
 
 /** The graph currently selected, including an imported map. */
@@ -65,6 +70,11 @@ function currentHeuristicName() {
 }
 
 function runSearchNow() {
+  if (!validateNumbers()) {
+    $("searchResult").innerHTML =
+      '<p><span class="badge warn">Check the inputs</span> Each number must be within the range described in its help text.</p>';
+    return;
+  }
   const graph = graphForCurrent();
   const start = startSelect.value;
   const goal = goalSelect.value;
@@ -194,6 +204,11 @@ function renderNav() {
 
 /** Run every algorithm and every usable A* heuristic on the current endpoints. */
 function compareAlgorithms() {
+  if (!validateNumbers()) {
+    $("comparisonResult").innerHTML =
+      '<p><span class="badge warn">Check the inputs</span> Correct the highlighted numbers before comparing.</p>';
+    return;
+  }
   const graph = graphForCurrent();
   const start = startSelect.value;
   const goal = goalSelect.value;
@@ -290,26 +305,67 @@ const EXAMPLE_MAP = {
   ],
 };
 
-function ensureCustomOption() {
-  if (!mapSelect.querySelector('option[value="custom"]')) {
-    mapSelect.insertAdjacentHTML("beforeend", '<option value="custom">Imported map</option>');
+function ensureCustomOption(label = "Imported map") {
+  let option = mapSelect.querySelector('option[value="custom"]');
+  if (!option) {
+    option = document.createElement("option");
+    option.value = "custom";
+    mapSelect.appendChild(option);
   }
+  option.textContent = label;
 }
+
+/** Make a generated or imported graph the active, editable search map. */
+function activateCustomGraph(graph, label, order = null) {
+  customGraph = graph;
+  customNodeOrder = order ?? graph.locationOrder ?? graph.nodes;
+  ensureCustomOption(label);
+  mapSelect.value = "custom";
+  navAgent = null;
+  $("navResult").innerHTML = '<p class="muted">Build the agent to begin navigating.</p>';
+  setupEndpoints();
+  buildEdgeList();
+  runSearchNow();
+}
+
+$("generateMap").addEventListener("click", () => {
+  if (!mapSeedInput.value.trim()) {
+    mapSeedInput.classList.add("invalid");
+    $("autoMapNote").textContent = "Enter a map seed, or use 1 for the default reproducible map.";
+    return;
+  }
+  mapSeedInput.classList.remove("invalid");
+  if (!validateNumbers()) {
+    $("autoMapNote").textContent = "Correct the highlighted location count or seed before generating.";
+    return;
+  }
+  try {
+    const environment = environmentSelect.value;
+    const graph = generateEnvironmentMap(environment, {
+      seed: Number(mapSeedInput.value),
+      count: Number(locationCountInput.value),
+    });
+    activateCustomGraph(graph, `${ENVIRONMENT_TITLES[environment]} (automatic)`);
+    $("autoMapNote").textContent =
+      `Generated ${graph.size} connected locations for ${ENVIRONMENT_TITLES[environment]}. Press Run search or pick a Google place.`;
+    $("mapNote").textContent = `Automatic ${ENVIRONMENT_TITLES[environment]} map; no file uploaded.`;
+  } catch (error) {
+    $("autoMapNote").textContent = `Could not generate the map: ${error.message}`;
+  }
+});
+
+environmentSelect.addEventListener("change", () => {
+  $("autoMapNote").textContent = `Ready to generate a ${ENVIRONMENT_TITLES[environmentSelect.value]} map.`;
+});
 
 $("mapFile").addEventListener("change", async (event) => {
   const file = event.target.files[0];
   if (!file) return;
   try {
     const data = JSON.parse(await file.text());
-    customGraph = graphFromMapData(data);
-    customNodeOrder = data.nodes.map((node) => node.name);
-    ensureCustomOption();
-    mapSelect.value = "custom";
-    navAgent = null;
-    setupEndpoints();
-    buildEdgeList();
-    runSearchNow();
-    $("mapNote").textContent = `Imported map: ${customGraph.name} (${customGraph.size} locations).`;
+    const graph = graphFromMapData(data);
+    activateCustomGraph(graph, "Imported map", data.nodes.map((node) => node.name));
+    $("mapNote").textContent = `Imported map: ${graph.name} (${graph.size} locations).`;
   } catch (error) {
     $("mapNote").textContent = `Could not import the map: ${error.message}`;
   }
@@ -376,6 +432,48 @@ $("navRun").addEventListener("click", () => {
   if (!navAgent || navAgent.finished) buildNavAgent();
   if (navAgent) navAgent.run();
   renderNav();
+});
+
+// Google Maps is optional and is only contacted after the user asks for a
+// place.  The callback turns the picked place into a node in the current graph.
+setupGooglePicker({
+  iframe: $("googleMap"),
+  interactive: $("interactiveGoogleMap"),
+  placeInput: $("googlePlace"),
+  roleSelect: $("locationRole"),
+  button: $("pickGoogleLocation"),
+  note: $("googleMapNote"),
+  onPick: (pick) => {
+    if (!validateNumbers()) throw new Error("correct the highlighted numeric inputs first");
+    const role = pick.role || $("locationRole").value;
+    let graph = graphForCurrent();
+    if (mapSelect.value !== "custom") {
+      // Preset graphs are recreated on each access.  Copy the selected preset
+      // into the editable custom slot before adding a picked place.
+      customGraph = graph;
+      customNodeOrder = graph.locationOrder ?? graph.nodes;
+      ensureCustomOption("Working map");
+      mapSelect.value = "custom";
+    }
+    graph = customGraph;
+    if (!customNodeOrder.length) customNodeOrder = graph.locationOrder ?? graph.nodes;
+    const result = addPickedLocation(graph, pick);
+    if (result.added && !customNodeOrder.includes(result.name)) customNodeOrder.push(result.name);
+
+    const previousStart = startSelect.value;
+    const previousGoal = goalSelect.value;
+    fillSelect(startSelect, graph.nodes, role === "start" ? result.name : previousStart);
+    fillSelect(goalSelect, graph.nodes, role === "goal" ? result.name : previousGoal);
+    if (role === "start") startSelect.value = result.name;
+    if (role === "goal") goalSelect.value = result.name;
+    setupHeuristics();
+    buildEdgeList();
+    navAgent = null;
+    $("navResult").innerHTML = '<p class="muted">Build the agent to begin navigating.</p>';
+    $("mapNote").textContent =
+      `${result.added ? "Added" : "Selected"} ${result.name}. Picked-place connections are estimates for this search demo.`;
+    runSearchNow();
+  },
 });
 
 setupEndpoints();

@@ -67,6 +67,14 @@ campus comparison, policy transfer). The Vacuum Lab also imports your own floor 
 the Search Lab imports your own location map as JSON; both pages link a downloadable example file
 showing the format. Numeric inputs are validated against their documented ranges.
 
+You do **not** need a map file for the Search Lab. **Automatic environment map** generates a
+connected campus, office, hospital or city graph from a seed and location count. **Pick a place
+with Google Maps** can add a place as the start, destination or another node. The no-key workflow
+uses Google's embedded place search; click-to-pick on an interactive map is enabled only when the
+site owner configures `globalThis.AIAL_GOOGLE_MAPS_API_KEY`. Picked-place connections are estimates
+for the search demonstration, not turn-by-turn road directions. Google is contacted only when the
+picker is used.
+
 To try it locally, serve the folder with any static file server, for example:
 
 ```bash

@@ -38,9 +38,9 @@
       <summary>How to use this lab</summary>
       <div class="guide-body">
         <ol>
-          <li>Choose a <strong>map</strong>: the Romania road map, a university campus or a small teaching graph.</li>
+          <li>Choose a <strong>map</strong>, or generate a connected campus, office, hospital or city map automatically. No map file is needed.</li>
           <li>Choose an <strong>algorithm</strong> and, for A*, a <strong>heuristic</strong>. The textbook table only works for Bucharest on the Romania map.</li>
-          <li>Pick the <strong>start</strong> and <strong>destination</strong>, then press <strong>Run search</strong>.</li>
+          <li>Pick the <strong>start</strong> and <strong>destination</strong>, then press <strong>Run search</strong>. You can also find a place with Google Maps and use it as an endpoint.</li>
           <li>Read the result, the route on the map and the step-by-step <strong>search trace</strong> (nodes expanded, frontier and scores).</li>
           <li>Press <strong>Compare all methods</strong> to run every algorithm and every A* heuristic on the same endpoints and compare cost against search effort.</li>
           <li>In the navigation section, tick connections to <strong>hide</strong> from the agent's map, build the agent, then Step or Run. The agent only discovers a block when it stands next to it and replans.</li>
@@ -59,10 +59,67 @@
     </div>
   </section>
 
-  <section class="card">
-    <h2>Use your own map</h2>
+  <section class="card" id="automatic-map">
+    <h2>Automatic environment map</h2>
     <p class="small">
-      Import a location graph as JSON to search your own map. Each node needs a name and x/y
+      No map file needed. Choose the kind of environment and the lab will generate a connected
+      location graph with realistic place names and distances. The seed makes the same map reproducible.
+    </p>
+    <div class="controls">
+      <div class="field">
+        <label for="environment">Environment</label>
+        <select id="environment">
+          <option value="campus" selected>University campus</option>
+          <option value="office">Office building</option>
+          <option value="hospital">Hospital</option>
+          <option value="city">City neighbourhood</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="locationCount">Locations</label>
+        <input type="number" id="locationCount" min="4" max="12" value="8" required>
+      </div>
+      <div class="field">
+        <label for="mapSeed">Map seed</label>
+        <input type="number" id="mapSeed" min="0" max="999999" value="1" required>
+      </div>
+      <button id="generateMap">Generate map automatically</button>
+    </div>
+    <p id="autoMapNote" class="small muted">Choose an environment, then generate its map.</p>
+  </section>
+
+  <section class="card" id="google-location">
+    <h2>Pick a place with Google Maps</h2>
+    <p class="small">
+      Find a place or address in the embedded Google Map, then use it as the start, destination or
+      another location. Without an API key this uses place search; with an API key configured by the
+      site owner, you can also click directly on the interactive map.
+    </p>
+    <div class="controls">
+      <div class="field google-place-field">
+        <label for="googlePlace">Place or address</label>
+        <input type="text" id="googlePlace" placeholder="e.g. a campus, office or city" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="locationRole">Use picked place as</label>
+        <select id="locationRole">
+          <option value="start">Start</option>
+          <option value="goal">Destination</option>
+          <option value="node">New map location</option>
+        </select>
+      </div>
+      <button id="pickGoogleLocation" class="secondary">Find place / pick on map</button>
+    </div>
+    <iframe id="googleMap" class="google-map" title="Google Maps location picker" src="about:blank" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe>
+    <div id="interactiveGoogleMap" class="google-map" hidden></div>
+    <p id="googleMapNote" class="small muted">Google Maps is contacted only when you use this picker.</p>
+  </section>
+
+  <section class="card">
+    <h2>Optional: import a map</h2>
+    <p class="small">
+      You do not need to import anything for the automatic or Google Maps workflows above. This
+      optional JSON import is for an existing location graph. Each node needs a name and x/y
       coordinates (used only to position it on the map), and each edge connects two node names with a
       cost. Undirected edges work both ways unless you set "directed" to true.
     </p>

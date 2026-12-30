@@ -84,6 +84,13 @@ replan when it discovers a blocked connection.
 graph and a generated grid building, or *Upload* a graph as JSON. The *Start* selector names the
 origin; *Destination* names the goal.
 
+The static browser lab at `docs/search.html` also provides an **Automatic environment map** workflow:
+choose campus, office, hospital or city, a location count and a seed, then generate a connected graph
+without uploading a file. Its **Google Maps** picker can add a place as the start, destination or an
+additional node. The embedded no-key mode uses place search; interactive click-to-pick requires an
+API key configured by the site owner. Picked-place connection costs are estimates, not turn-by-turn
+road directions.
+
 **Obstacles and blocked paths.** Passages can be blocked in three ways:
 
 - **Blocked connections** - a set of graph edges that cannot be traversed;

@@ -94,5 +94,7 @@ python scripts/verify_pages.py          # needs a Chromium binary (see capture_s
   fuzz test over every possible scenario.
 - Screenshot capture is not part of the default test run; it needs `playwright install chromium`
   and is run separately.
+- The static browser tests mock the Google embed request. Google Maps is contacted only when the
+  picker is used; interactive click-to-pick additionally requires a site-configured API key.
 - `python-docx` and `matplotlib` are used by `scripts/build_report.py`; they are dev-only
   dependencies, so a minimal install of the application does not need them.
